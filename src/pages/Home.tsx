@@ -12,14 +12,17 @@ export default function Home() {
           is the same film, and it is now playing full screen up there. */}
       <HomeStage />
 
-      <section className="mx-auto max-w-3xl px-6 pt-24 pb-20">
-        <p className="text-center font-serif text-lg leading-relaxed sm:text-xl">{HOME_INTRO}</p>
+      <section className="media-wide pt-24">
+        <YouTubeEmbed
+          id={YOUTUBE.homeFeature}
+          title="A Family Documentary Project film"
+          placeholder="Feature video"
+          square
+        />
       </section>
 
-      <section className="media-wide pb-16">
-        <YouTubeEmbed id={YOUTUBE.homeFeature}
-          title="A Family Documentary Project film"
-          placeholder="Feature video" />
+      <section className="mx-auto max-w-3xl px-6 pb-20 pt-14">
+        <p className="text-center font-serif text-lg leading-relaxed sm:text-xl">{HOME_INTRO}</p>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-10">

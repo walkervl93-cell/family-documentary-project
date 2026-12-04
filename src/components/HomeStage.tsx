@@ -22,7 +22,8 @@ type Style = (typeof DOCUMENTARY_STYLES)[number]
  * film that starts talking at you is the opposite of what this is for.
  */
 export default function HomeStage() {
-  const [veil, setVeil] = useState(0.32)
+  const [veil, setVeil] = useState(0.3)
+  const [titleFade, setTitleFade] = useState(1)
   const playerRef = useRef<any>(null)
   const [muted, setMuted] = useState(true)
   const [open, setOpen] = useState<Style | null>(null)
@@ -56,8 +57,15 @@ export default function HomeStage() {
       frame = requestAnimationFrame(() => {
         frame = 0
         const vh = window.innerHeight || 1
-        const t = Math.min(Math.max(window.scrollY / vh, 0), 1)
-        setVeil(0.32 + t * 0.44)
+        const y = window.scrollY
+        const t = Math.min(Math.max(y / vh, 0), 1)
+        // Rolex darkens the whole frame to black before the cards arrive,
+        // rather than settling at a half-light. Not quite 1, so the film is
+        // still faintly moving under the cards rather than switched off.
+        setVeil(0.3 + t * 0.62)
+        // The hero line fades out over the first half-screen, well before
+        // the film itself has finished darkening.
+        setTitleFade(1 - Math.min(Math.max(y / (vh * 0.55), 0), 1))
       })
     }
     onScroll()
@@ -104,16 +112,26 @@ export default function HomeStage() {
       <div className="relative -mt-[100vh]">
         {/* Screen one: the film, and as little else as possible. */}
         <section className="relative flex h-screen flex-col items-center justify-end px-6 pb-24 text-center text-cream sm:pb-32">
-          <h1 className="font-serif text-4xl italic leading-tight sm:text-5xl">{BRAND.tagline}</h1>
-          <p className="mt-5 max-w-xl font-serif text-lg italic leading-relaxed text-cream/85">
-            {BRAND.description}
-          </p>
-          <Link
-            to="/our-process"
-            className="mt-9 border-b border-cream/50 pb-1 text-[0.7rem] uppercase tracking-[0.25em] text-cream transition-colors hover:border-cream"
+          {/* The whole hero line fades as it rises, rather than simply
+              scrolling off the top. A real box, not display:contents, since
+              opacity needs something to apply to. */}
+          <div
+            style={{ opacity: titleFade }}
+            className="flex flex-col items-center"
           >
-            Explore the process
-          </Link>
+            <h1 className="font-serif text-4xl italic leading-tight sm:text-5xl">
+              {BRAND.tagline}
+            </h1>
+            <p className="mt-5 max-w-xl font-serif text-lg italic leading-relaxed text-cream/85">
+              {BRAND.description}
+            </p>
+            <Link
+              to="/our-process"
+              className="mt-9 border-b border-cream/50 pb-1 text-[0.7rem] uppercase tracking-[0.25em] text-cream transition-colors hover:border-cream"
+            >
+              Explore the process
+            </Link>
+          </div>
 
           {/* The film starts silent because no browser will autoplay sound,
               and this is now the only place it plays, so there has to be a
@@ -165,24 +183,24 @@ export default function HomeStage() {
                   <button
                     type="button"
                     onClick={() => setOpen(style)}
-                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl text-left"
+                    className="group block w-full text-left"
                   >
-                    <StyleClip
-                      src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
-                      poster={style.image}
-                      focus={style.focus}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 block p-5 text-cream">
-                      <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/65">
-                        {style.label}
-                      </span>
-                      <span className="mt-2 block font-serif text-lg leading-tight">
-                        {style.name}
-                      </span>
+                    {/* Nothing over the picture now: the caption sits below
+                        the frame, so the footage is never covered and the
+                        names are read against the page instead of against
+                        whatever the clip happens to be showing. */}
+                    <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl">
+                      <StyleClip
+                        src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
+                        poster={style.image}
+                        focus={style.focus}
+                      />
+                    </span>
+                    <span className="mt-5 block text-[0.65rem] uppercase tracking-[0.22em] text-cream/55">
+                      {style.label}
+                    </span>
+                    <span className="mt-2 block font-serif text-lg leading-tight text-cream/85 transition-colors duration-500 group-hover:text-cream">
+                      {style.name}
                     </span>
                   </button>
                 </li>

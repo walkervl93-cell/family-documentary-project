@@ -31,6 +31,7 @@ export default function YouTubeEmbed({
   autoplay = false,
   controls = true,
   eager = false,
+  square = false,
   placeholder = 'YouTube video',
 }: {
   id: string
@@ -41,6 +42,8 @@ export default function YouTubeEmbed({
   controls?: boolean
   /** Above the fold: fetch immediately rather than waiting for the viewport. */
   eager?: boolean
+  /** Sharp corners instead of the usual soft frame. */
+  square?: boolean
   placeholder?: string
 }) {
   const [playing, setPlaying] = useState(autoplay)
@@ -71,7 +74,9 @@ export default function YouTubeEmbed({
         type="button"
         onClick={() => setPlaying(true)}
         aria-label={`Play ${title}`}
-        className={`${className} group relative overflow-hidden rounded-3xl bg-ink`}
+        className={`${className} group relative overflow-hidden bg-ink ${
+          square ? '' : 'rounded-3xl'
+        }`}
       >
         {!noThumb && (
           <img
@@ -113,7 +118,7 @@ export default function YouTubeEmbed({
 
   return (
     <iframe
-      className={`${className} rounded-3xl border-0`}
+      className={`${className} border-0 ${square ? '' : 'rounded-3xl'}`}
       src={`https://www.youtube.com/embed/${id}?${params}`}
       title={title}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
