@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LoopingYouTube from './LoopingYouTube'
-import { BRAND, DOCUMENTARY_STYLES, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
+import { BRAND, DOCUMENTARY_STYLES, MEDIA, YOUTUBE } from '../data/content'
 
 type Style = (typeof DOCUMENTARY_STYLES)[number]
 
@@ -147,16 +147,11 @@ export default function HomeStage() {
         </section>
 
         {/* Screen two: the same film still running, darker, with the four
-            ways a documentary can be made laid over it. */}
+            ways a documentary can be made laid over it. Nothing else: the
+            heading and the paragraph that used to sit here have moved down
+            to the cream, where they are read rather than squinted at. */}
         <section className="flex min-h-screen flex-col justify-center px-6 pb-24 pt-32 text-cream sm:pt-28">
           <div className="mx-auto w-full max-w-6xl">
-            <h2 className="text-center font-serif text-3xl sm:text-4xl">
-              A documentary that fits your family
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-cream/70">
-              {WHAT_WE_OFFER}
-            </p>
-
             {/* Four cards with air between them, rising one after another
                 as the row comes into view. The delay is per card rather than
                 per card's own observer: one observer on the row means they
@@ -165,7 +160,7 @@ export default function HomeStage() {
 
                 Each plays its own example clip, silent and looping, which is
                 what these clips were cut for. */}
-            <ul ref={cardsRef} className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul ref={cardsRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {DOCUMENTARY_STYLES.map((style, i) => (
                 <li
                   key={style.id}

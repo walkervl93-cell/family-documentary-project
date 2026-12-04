@@ -2,7 +2,7 @@ import HomeStage from '../components/HomeStage'
 import Gallery from '../components/Gallery'
 import YouTubeEmbed from '../components/YouTubeEmbed'
 import ConsultBookingForm from '../components/ConsultBookingForm'
-import { HOME_INTRO, MEDIA, YOUTUBE } from '../data/content'
+import { HOME_INTRO, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
 export default function Home() {
   return (
@@ -12,7 +12,14 @@ export default function Home() {
           is the same film, and it is now playing full screen up there. */}
       <HomeStage />
 
-      <section className="media-wide pt-24">
+      {/* Out of the film and onto the page. Over the footage this was a
+          wall of small type fighting a moving picture behind it. */}
+      <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center">
+        <h2 className="font-serif text-3xl sm:text-4xl">A documentary that fits your family</h2>
+        <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
+      </section>
+
+      <section className="media-wide">
         <YouTubeEmbed
           id={YOUTUBE.homeFeature}
           title="A Family Documentary Project film"
