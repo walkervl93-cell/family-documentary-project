@@ -32,6 +32,7 @@ export const DOCUMENTARY_STYLES = [
     copy: "A filmed and edited, in-depth interview with your subject. No additional media, just their story in their own words. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
     image: '/images/tfdp-website-image-02.jpg',
     videoKey: 'styleSubjectCentered',
+    focus: '28% 40%',
   },
   {
     id: 'subject_with_media',
@@ -40,6 +41,7 @@ export const DOCUMENTARY_STYLES = [
     copy: "A filmed interview enhanced with your family's photos and videos, digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
     image: '/images/tfdp-website-image-11.jpg',
     videoKey: 'styleWithDigitizedMedia',
+    focus: '70% 40%',
   },
   {
     id: 'audio_ken_burns',
@@ -48,6 +50,7 @@ export const DOCUMENTARY_STYLES = [
     copy: 'An audio-only interview paired with panning, animated photos and video clips for a documentary look.',
     image: '/images/tfdp-website-image-10.jpg',
     videoKey: 'styleAudioKenBurns',
+    focus: '66% 45%',
   },
   {
     id: 'audio_transcript',
@@ -56,6 +59,7 @@ export const DOCUMENTARY_STYLES = [
     copy: 'An audio-only interview delivered with a full written transcript.',
     image: '/images/tfdp-website-image-12.jpg',
     videoKey: 'styleAudioTranscript',
+    focus: '50% 50%',
   },
 ] as const
 

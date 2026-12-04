@@ -29,18 +29,17 @@ export default function HomeStage() {
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
 
-  // One observer for the whole row, not one per card, so they always arrive
-  // in order however fast the page is scrolled past them.
+  // One observer for the whole row, not one per card, so the cards always
+  // arrive in order however fast the page is scrolled past them.
+  //
+  // It is never disconnected, so this runs both ways: the row rises into
+  // place on the way down and settles back out of it on the way up, as many
+  // times as you like.
   useEffect(() => {
     const el = cardsRef.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      },
+      ([entry]) => setShown(entry.isIntersecting),
       // The negative bottom margin is the point: without it this fires when
       // the row has barely crossed the fold, and the whole sequence is over
       // before the cards are somewhere you are looking.
@@ -152,19 +151,26 @@ export default function HomeStage() {
               {DOCUMENTARY_STYLES.map((style, i) => (
                 <li
                   key={style.id}
-                  style={{ transitionDelay: shown ? `${i * 200}ms` : '0ms' }}
-                  className={`transition-all duration-1000 ease-out motion-reduce:transition-none ${
+                  style={{
+                    transitionDelay: `${i * 300}ms`,
+                    // A long tail rather than a linear ease: it leaves
+                    // quickly and arrives slowly, which is what reads as
+                    // floating rather than sliding.
+                    transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                  className={`transition-all duration-[2000ms] motion-reduce:transition-none ${
                     shown ? 'translate-y-0 opacity-100' : 'translate-y-28 opacity-0'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpen(style)}
-                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl text-left"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl text-left"
                   >
                     <StyleClip
                       src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
                       poster={style.image}
+                      focus={style.focus}
                     />
                     <span
                       aria-hidden="true"
@@ -271,7 +277,16 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
  * The poster is the still that shows until the clip has something to paint,
  * so the card is never an empty black rectangle.
  */
-function StyleClip({ src, poster }: { src?: string; poster: string }) {
+function StyleClip({
+  src,
+  poster,
+  focus,
+}: {
+  src?: string
+  poster: string
+  /** Where the subject actually is in the frame, as object-position. */
+  focus: string
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const [load, setLoad] = useState(false)
 
@@ -296,7 +311,14 @@ function StyleClip({ src, poster }: { src?: string; poster: string }) {
   }, [load])
 
   if (!src) {
-    return <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+    return (
+      <img
+        src={poster}
+        alt=""
+        style={{ objectPosition: focus }}
+        className="absolute inset-0 h-full w-full rounded-2xl object-cover"
+      />
+    )
   }
 
   return (
@@ -310,7 +332,12 @@ function StyleClip({ src, poster }: { src?: string; poster: string }) {
       autoPlay
       preload={load ? 'auto' : 'none'}
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
+      style={{ objectPosition: focus }}
+      // The corner radius is repeated here, not just on the card. A scaled
+      // video is composited on its own layer and a parent's overflow-hidden
+      // does not always clip it, which is why some cards came out with
+      // square corners and some did not.
+      className="absolute inset-0 h-full w-full rounded-2xl object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
     />
   )
 }
