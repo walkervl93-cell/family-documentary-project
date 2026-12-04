@@ -7,21 +7,12 @@ import { HOME_INTRO, MEDIA, YOUTUBE } from '../data/content'
 export default function Home() {
   return (
     <>
-      {/* The film, and the three ways a documentary can be made, over it. */}
+      {/* The film, and the four ways a documentary can be made, over it.
+          The reel that used to sit in its own frame below this is gone: it
+          is the same film, and it is now playing full screen up there. */}
       <HomeStage />
 
-      {/* The reel, as a YouTube embed, once the stage has let go. Muted at
-          the start because no browser will autoplay sound; the viewer unmutes
-          from the player. */}
-      <section className="media-wide pt-20">
-        <YouTubeEmbed
-          id={YOUTUBE.homeHero}
-          title="The Family Documentary Project"
-          placeholder="Home hero video (YouTube)"
-        />
-      </section>
-
-      <section className="mx-auto max-w-3xl px-6 py-20">
+      <section className="mx-auto max-w-3xl px-6 pt-24 pb-20">
         <p className="text-center font-serif text-lg leading-relaxed sm:text-xl">{HOME_INTRO}</p>
       </section>
 

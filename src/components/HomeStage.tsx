@@ -23,6 +23,8 @@ type Style = (typeof DOCUMENTARY_STYLES)[number]
  */
 export default function HomeStage() {
   const [veil, setVeil] = useState(0.32)
+  const playerRef = useRef<any>(null)
+  const [muted, setMuted] = useState(true)
   const [open, setOpen] = useState<Style | null>(null)
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
@@ -64,13 +66,25 @@ export default function HomeStage() {
     }
   }, [])
 
+  function toggleSound() {
+    const yt = playerRef.current
+    if (!yt) return
+    if (muted) {
+      yt.unMute()
+      yt.setVolume(100)
+    } else {
+      yt.mute()
+    }
+    setMuted(!muted)
+  }
+
   return (
     <div className="relative bg-ink">
       {/* The pinned film. aria-hidden because it carries no information that
           is not also in the text over it. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Rembert's film, silent and looping. */}
-        <LoopingYouTube id={YOUTUBE.homeHero} />
+        <LoopingYouTube id={YOUTUBE.homeHero} controlRef={playerRef} />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink"
@@ -87,7 +101,7 @@ export default function HomeStage() {
 
       <div className="relative -mt-[100vh]">
         {/* Screen one: the film, and as little else as possible. */}
-        <section className="flex h-screen flex-col items-center justify-end px-6 pb-24 text-center text-cream sm:pb-32">
+        <section className="relative flex h-screen flex-col items-center justify-end px-6 pb-24 text-center text-cream sm:pb-32">
           <h1 className="font-serif text-4xl italic leading-tight sm:text-5xl">{BRAND.tagline}</h1>
           <p className="mt-5 max-w-xl font-serif text-lg italic leading-relaxed text-cream/85">
             {BRAND.description}
@@ -98,6 +112,18 @@ export default function HomeStage() {
           >
             Explore the process
           </Link>
+
+          {/* The film starts silent because no browser will autoplay sound,
+              and this is now the only place it plays, so there has to be a
+              way to hear it. */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+            className="absolute bottom-8 right-8 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+          >
+            {muted ? 'Sound on' : 'Sound off'}
+          </button>
         </section>
 
         {/* Screen two: the same film still running, darker, with the four

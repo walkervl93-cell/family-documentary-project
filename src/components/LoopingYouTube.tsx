@@ -43,7 +43,14 @@ function loadIframeApi(): Promise<void> {
  * pointer-events-none keeps the whole thing unclickable, which also stops the
  * overlay appearing on hover.
  */
-export default function LoopingYouTube({ id }: { id: string }) {
+export default function LoopingYouTube({
+  id,
+  controlRef,
+}: {
+  id: string
+  /** Filled with the player once it is ready, for a sound toggle outside. */
+  controlRef?: { current: any }
+}) {
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<any>(null)
 
@@ -69,6 +76,7 @@ export default function LoopingYouTube({ id }: { id: string }) {
           onReady: (e: any) => {
             e.target.mute()
             e.target.playVideo()
+            if (controlRef) controlRef.current = e.target
           },
           // 0 is ENDED. Restarting here is what replaces loop=1.
           onStateChange: (e: any) => {
@@ -82,7 +90,11 @@ export default function LoopingYouTube({ id }: { id: string }) {
       cancelled = true
       playerRef.current?.destroy?.()
       playerRef.current = null
+      if (controlRef) controlRef.current = null
     }
+    // controlRef is a box, not a value: re-running on it would tear the
+    // player down and rebuild it on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
   return (
