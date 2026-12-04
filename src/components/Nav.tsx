@@ -6,7 +6,7 @@ import logo from '../assets/logo.png'
 const links = [
   // "The Documentary" is the home page, so the main offering is the first
   // thing in the nav rather than hidden behind the logo.
-  { to: '/home', label: 'The Documentary' },
+  { to: '/', label: 'The Documentary' },
   { to: '/our-why', label: 'Our Why' },
   { to: '/our-process', label: 'Our Process' },
   { to: '/giving-back', label: 'Giving Back' },
@@ -25,7 +25,7 @@ export default function Nav() {
   // film rather than above it, and only takes a background once the film has
   // scrolled away. It stays fixed in both states: switching between fixed and
   // sticky would hand its height back to the layout and jolt the page.
-  const overlay = pathname === '/home'
+  const overlay = pathname === '/'
   const clear = overlay && !scrolled && !open
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-        <NavLink to="/home" aria-label={BRAND.name}>
+        <NavLink to="/" aria-label={BRAND.name}>
           {/* The mark is drawn in ink, so over the film it has to be flipped
               to read at all. */}
           <img
@@ -93,7 +93,7 @@ export default function Nav() {
           {/* Both buttons stay on phones, just tighter — they're the two
               things a visitor is most likely to want. */}
           <Link
-            to="/home#book-consult"
+            to="/#book-consult"
             className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
               clear
                 ? 'border border-cream/50 text-cream hover:border-cream'

@@ -1,0 +1,96 @@
+import { useEffect, useRef } from 'react'
+
+declare global {
+  interface Window {
+    YT?: any
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
+/** Loads YouTube's player script once, however many callers ask for it. */
+function loadIframeApi(): Promise<void> {
+  if (window.YT?.Player) return Promise.resolve()
+  return new Promise((resolve) => {
+    if (!document.getElementById('yt-iframe-api')) {
+      const tag = document.createElement('script')
+      tag.id = 'yt-iframe-api'
+      tag.src = 'https://www.youtube.com/iframe_api'
+      document.head.appendChild(tag)
+    }
+    const prev = window.onYouTubeIframeAPIReady
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.()
+      resolve()
+    }
+  })
+}
+
+/**
+ * A YouTube video used as silent moving wallpaper: no controls, no chrome, no
+ * sound, running forever.
+ *
+ * Two things are deliberate and both are worked around rather than configured.
+ *
+ * Looping goes through the player API, not `loop=1&playlist=ID`. That URL
+ * trick builds an implicit playlist, and YouTube will not serve an UNLISTED
+ * video through a playlist: the embed answers "This video is unavailable"
+ * while the same id plays fine elsewhere on the site. Seeking back to zero on
+ * ENDED has no such restriction.
+ *
+ * The player is scaled well past its frame because YouTube no longer honours
+ * modestbranding and anchors its title bar and "Watch on YouTube" button to
+ * the player's own corners. Oversizing pushes that chrome off screen.
+ * pointer-events-none keeps the whole thing unclickable, which also stops the
+ * overlay appearing on hover.
+ */
+export default function LoopingYouTube({ id }: { id: string }) {
+  const hostRef = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<any>(null)
+
+  useEffect(() => {
+    if (!id || !hostRef.current) return
+    let cancelled = false
+
+    loadIframeApi().then(() => {
+      if (cancelled || !hostRef.current) return
+      playerRef.current = new window.YT.Player(hostRef.current, {
+        videoId: id,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          disablekb: 1,
+          playsinline: 1,
+          rel: 0,
+          iv_load_policy: 3,
+          fs: 0,
+        },
+        events: {
+          onReady: (e: any) => {
+            e.target.mute()
+            e.target.playVideo()
+          },
+          // 0 is ENDED. Restarting here is what replaces loop=1.
+          onStateChange: (e: any) => {
+            if (e.data === 0) e.target.seekTo(0, true)
+          },
+        },
+      })
+    })
+
+    return () => {
+      cancelled = true
+      playerRef.current?.destroy?.()
+      playerRef.current = null
+    }
+  }, [id])
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-150"
+    >
+      <div ref={hostRef} className="h-full w-full" />
+    </div>
+  )
+}

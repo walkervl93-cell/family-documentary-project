@@ -3,7 +3,6 @@ import { AuthProvider } from './context/AuthContext'
 import Nav from './components/Nav'
 import ScrollManager from './components/ScrollManager'
 import Footer from './components/Footer'
-import Splash from './pages/Splash'
 import Home from './pages/Home'
 import OurWhy from './pages/OurWhy'
 import OurProcess from './pages/OurProcess'
@@ -38,11 +37,10 @@ export default function App() {
         <ScrollManager />
         <Routes>
           {/* Standalone, no site chrome. */}
-          <Route path="/" element={<Splash />} />
           <Route path={`/${PICTURE_THIS_SLUG}`} element={<PictureThis />} />
 
           <Route element={<SiteLayout />}>
-            <Route path="/home" element={<Home />} />
+            <Route path="/" element={<Home />} />
             <Route path="/our-why" element={<OurWhy />} />
             <Route path="/our-process" element={<OurProcess />} />
             <Route path="/giving-back" element={<GivingBack />} />
@@ -55,6 +53,9 @@ export default function App() {
 
           {/* Retired pages. These URLs are in the old site's history and in
               emails already sent, so they redirect rather than 404. */}
+          {/* The splash that used to sit at the root is gone, so the home
+              page is the root. /home is in the old site's links. */}
+          <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/documentaries" element={<Navigate to="/our-why" replace />} />
           <Route path="/digitizing-services" element={<Navigate to="/our-process" replace />} />
           <Route path="/audio" element={<Navigate to="/our-process" replace />} />

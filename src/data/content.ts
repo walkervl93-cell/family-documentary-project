@@ -24,8 +24,6 @@ export const WHAT_WE_OFFER = `We come to you, sit down and go through your old p
 // digitized media, or both, delivered as a documentary. videoKey points at a
 // short looping example clip in MEDIA; leave that entry blank until a real
 // clip is ready and the card will show a placeholder instead.
-// Three cards, not four. The two audio options are one choice with two
-// deliverables, so they share a square and the copy names both.
 export const DOCUMENTARY_STYLES = [
   {
     id: 'subject_centered',
@@ -44,12 +42,20 @@ export const DOCUMENTARY_STYLES = [
     videoKey: 'styleWithDigitizedMedia',
   },
   {
-    id: 'audio',
-    label: 'Voice only',
-    name: 'Audio Interview',
-    copy: 'For anyone who would rather talk than be filmed. Delivered either as a Ken Burns-style film, their voice over panning photographs and clips, or as the recording with a full written transcript.',
+    id: 'audio_ken_burns',
+    label: 'Voice over media',
+    name: 'Audio Interview with Ken Burns-Style Media Overlay',
+    copy: 'An audio-only interview paired with panning, animated photos and video clips for a documentary look.',
     image: '/images/tfdp-website-image-10.jpg',
     videoKey: 'styleAudioKenBurns',
+  },
+  {
+    id: 'audio_transcript',
+    label: 'Voice and transcript',
+    name: 'Audio Interview with Transcript',
+    copy: 'An audio-only interview delivered with a full written transcript.',
+    image: '/images/tfdp-website-image-12.jpg',
+    videoKey: 'styleAudioTranscript',
   },
 ] as const
 

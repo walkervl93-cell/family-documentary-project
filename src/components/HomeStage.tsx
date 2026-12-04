@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BRAND, DOCUMENTARY_STYLES, MEDIA, WHAT_WE_OFFER } from '../data/content'
+import LoopingYouTube from './LoopingYouTube'
+import { BRAND, DOCUMENTARY_STYLES, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
 type Style = (typeof DOCUMENTARY_STYLES)[number]
 
@@ -14,22 +15,34 @@ type Style = (typeof DOCUMENTARY_STYLES)[number]
  * It simply keeps running while the page moves over it.
  *
  * The black veil over it deepens as you scroll, from a light wash that keeps
- * the hero legible to something close to a scrim, so the squares in the second
+ * the hero legible to something close to a scrim, so the cards in the second
  * screen read against it.
  *
  * Silent, because no browser will autoplay a video with sound, and because a
  * film that starts talking at you is the opposite of what this is for.
  */
 export default function HomeStage() {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const [veil, setVeil] = useState(0.32)
   const [open, setOpen] = useState<Style | null>(null)
-  const [hover, setHover] = useState<number | null>(null)
+  const cardsRef = useRef<HTMLUListElement>(null)
+  const [shown, setShown] = useState(false)
 
-  // Safari and iOS sometimes ignore the autoplay attribute even on a muted
-  // video; asking directly is reliable, and a rejection is harmless.
+  // One observer for the whole row, not one per card, so they always arrive
+  // in order however fast the page is scrolled past them.
   useEffect(() => {
-    videoRef.current?.play().catch(() => {})
+    const el = cardsRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
   }, [])
 
   useEffect(() => {
@@ -56,17 +69,8 @@ export default function HomeStage() {
       {/* The pinned film. aria-hidden because it carries no information that
           is not also in the text over it. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <video
-          ref={videoRef}
-          src={MEDIA.homeHeroVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="h-full w-full object-cover"
-        />
+        {/* Rembert's film, silent and looping. */}
+        <LoopingYouTube id={YOUTUBE.homeHero} />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink"
@@ -96,7 +100,7 @@ export default function HomeStage() {
           </Link>
         </section>
 
-        {/* Screen two: the same film still running, darker, with the three
+        {/* Screen two: the same film still running, darker, with the four
             ways a documentary can be made laid over it. */}
         <section className="flex min-h-screen flex-col justify-center px-6 pb-24 pt-32 text-cream sm:pt-28">
           <div className="mx-auto w-full max-w-6xl">
@@ -107,73 +111,41 @@ export default function HomeStage() {
               {WHAT_WE_OFFER}
             </p>
 
-            {/* Three panels touching, each square at rest: the row is three
-                times as wide as it is tall, so thirds of it are squares.
-                Hovering one grows its share of the row and shrinks the other
-                two, which is why the row's height is fixed by the container
-                rather than by the panels. The picture is object-cover, so a
-                panel reframes as it widens instead of stretching. */}
-            <div
-              className="mt-14 hidden aspect-[3/1] w-full sm:flex"
-              onMouseLeave={() => setHover(null)}
-            >
-              {DOCUMENTARY_STYLES.map((style, i) => (
-                <button
-                  key={style.id}
-                  type="button"
-                  onMouseEnter={() => setHover(i)}
-                  onFocus={() => setHover(i)}
-                  onClick={() => setOpen(style)}
-                  style={{ flexGrow: hover === null ? 1 : hover === i ? 1.75 : 0.62 }}
-                  className="group relative h-full basis-0 overflow-hidden text-left transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
-                >
-                  <img
-                    src={style.image}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover brightness-[0.72] transition-[filter] duration-700 ease-out group-hover:brightness-105 motion-reduce:transition-none"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 block p-6 text-cream">
-                    <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/65">
-                      {style.label}
-                    </span>
-                    <span className="mt-2 block font-serif text-xl leading-tight lg:text-2xl">
-                      {style.name}
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
+            {/* Four cards with air between them, rising one after another
+                as the row comes into view. The delay is per card rather than
+                per card's own observer: one observer on the row means they
+                always arrive in order, left to right, however fast you
+                scroll past.
 
-            {/* On a phone there is no hover to widen anything, so the panels
-                stack as plain squares. */}
-            <ul className="mt-12 grid gap-4 sm:hidden">
-              {DOCUMENTARY_STYLES.map((style) => (
-                <li key={style.id}>
+                Each plays its own example clip, silent and looping, which is
+                what these clips were cut for. */}
+            <ul ref={cardsRef} className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {DOCUMENTARY_STYLES.map((style, i) => (
+                <li
+                  key={style.id}
+                  style={{ transitionDelay: shown ? `${i * 140}ms` : '0ms' }}
+                  className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+                    shown ? 'translate-y-0 opacity-100' : 'translate-y-14 opacity-0'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpen(style)}
-                    className="relative block aspect-square w-full overflow-hidden text-left"
+                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl text-left"
                   >
-                    <img
-                      src={style.image}
-                      alt=""
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover brightness-[0.8]"
+                    <StyleClip
+                      src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
+                      poster={style.image}
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"
                     />
                     <span className="absolute inset-x-0 bottom-0 block p-5 text-cream">
                       <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/65">
                         {style.label}
                       </span>
-                      <span className="mt-2 block font-serif text-xl leading-tight">
+                      <span className="mt-2 block font-serif text-lg leading-tight">
                         {style.name}
                       </span>
                     </span>
@@ -251,7 +223,7 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
         <p className="mt-4 max-w-2xl leading-relaxed text-cream/75">{style.copy}</p>
 
         <Link
-          to="/home#book-consult"
+          to="/#book-consult"
           onClick={onClose}
           className="mt-8 inline-block border-b border-cream/50 pb-1 text-[0.7rem] uppercase tracking-[0.25em] transition-colors hover:border-cream"
         >
@@ -259,5 +231,57 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
         </Link>
       </div>
     </div>
+  )
+}
+
+/**
+ * One card's example clip: silent, looping, and only fetched once the card is
+ * near the viewport. Four videos set to load at once would cost more than the
+ * whole page before it.
+ *
+ * The poster is the still that shows until the clip has something to paint,
+ * so the card is never an empty black rectangle.
+ */
+function StyleClip({ src, poster }: { src?: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [load, setLoad] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoad(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '600px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (load) ref.current?.play().catch(() => {})
+  }, [load])
+
+  if (!src) {
+    return <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+  }
+
+  return (
+    <video
+      ref={ref}
+      src={load ? src : undefined}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      autoPlay
+      preload={load ? 'auto' : 'none'}
+      aria-hidden="true"
+      className="absolute inset-0 h-full w-full object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
+    />
   )
 }
