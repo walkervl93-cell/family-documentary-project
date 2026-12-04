@@ -46,10 +46,17 @@ function loadIframeApi(): Promise<void> {
 export default function LoopingYouTube({
   id,
   controlRef,
+  zoom = 1.18,
 }: {
   id: string
   /** Filled with the player once it is ready, for a sound toggle outside. */
   controlRef?: { current: any }
+  /**
+   * How far past the frame to oversize the player, purely to push YouTube's
+   * chrome out of sight. Every bit above 1 is also crop, so keep it as near
+   * to 1 as still hides the title bar.
+   */
+  zoom?: number
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<any>(null)
@@ -100,7 +107,8 @@ export default function LoopingYouTube({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-150"
+      style={{ transform: `translate(-50%, -50%) scale(${zoom})` }}
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full"
     >
       <div ref={hostRef} className="h-full w-full" />
     </div>

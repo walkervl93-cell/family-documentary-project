@@ -41,7 +41,10 @@ export default function HomeStage() {
           io.disconnect()
         }
       },
-      { threshold: 0.15 },
+      // The negative bottom margin is the point: without it this fires when
+      // the row has barely crossed the fold, and the whole sequence is over
+      // before the cards are somewhere you are looking.
+      { threshold: 0, rootMargin: '0px 0px -25% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -149,9 +152,9 @@ export default function HomeStage() {
               {DOCUMENTARY_STYLES.map((style, i) => (
                 <li
                   key={style.id}
-                  style={{ transitionDelay: shown ? `${i * 140}ms` : '0ms' }}
-                  className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-                    shown ? 'translate-y-0 opacity-100' : 'translate-y-14 opacity-0'
+                  style={{ transitionDelay: shown ? `${i * 200}ms` : '0ms' }}
+                  className={`transition-all duration-1000 ease-out motion-reduce:transition-none ${
+                    shown ? 'translate-y-0 opacity-100' : 'translate-y-28 opacity-0'
                   }`}
                 >
                   <button
