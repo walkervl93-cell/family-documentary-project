@@ -24,6 +24,7 @@ export default function HomeStage() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [veil, setVeil] = useState(0.32)
   const [open, setOpen] = useState<Style | null>(null)
+  const [hover, setHover] = useState<number | null>(null)
 
   // Safari and iOS sometimes ignore the autoplay attribute even on a muted
   // video; asking directly is reliable, and a rejection is harmless.
@@ -106,34 +107,75 @@ export default function HomeStage() {
               {WHAT_WE_OFFER}
             </p>
 
-            <ul className="mt-14 grid gap-6 sm:grid-cols-3 sm:gap-8">
+            {/* Three panels touching, each square at rest: the row is three
+                times as wide as it is tall, so thirds of it are squares.
+                Hovering one grows its share of the row and shrinks the other
+                two, which is why the row's height is fixed by the container
+                rather than by the panels. The picture is object-cover, so a
+                panel reframes as it widens instead of stretching. */}
+            <div
+              className="mt-14 hidden aspect-[3/1] w-full sm:flex"
+              onMouseLeave={() => setHover(null)}
+            >
+              {DOCUMENTARY_STYLES.map((style, i) => (
+                <button
+                  key={style.id}
+                  type="button"
+                  onMouseEnter={() => setHover(i)}
+                  onFocus={() => setHover(i)}
+                  onClick={() => setOpen(style)}
+                  style={{ flexGrow: hover === null ? 1 : hover === i ? 1.75 : 0.62 }}
+                  className="group relative h-full basis-0 overflow-hidden text-left transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
+                >
+                  <img
+                    src={style.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover brightness-[0.72] transition-[filter] duration-700 ease-out group-hover:brightness-105 motion-reduce:transition-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 block p-6 text-cream">
+                    <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/65">
+                      {style.label}
+                    </span>
+                    <span className="mt-2 block font-serif text-xl leading-tight lg:text-2xl">
+                      {style.name}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* On a phone there is no hover to widen anything, so the panels
+                stack as plain squares. */}
+            <ul className="mt-12 grid gap-4 sm:hidden">
               {DOCUMENTARY_STYLES.map((style) => (
                 <li key={style.id}>
                   <button
                     type="button"
                     onClick={() => setOpen(style)}
-                    className="group block w-full text-left"
+                    className="relative block aspect-square w-full overflow-hidden text-left"
                   >
-                    {/* The square crops; the picture inside it grows past the
-                        crop on hover, so the frame stays put and the image
-                        moves. Scaling the frame itself would shove the
-                        neighbouring squares around. */}
-                    <span className="block overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none">
-                      <img
-                        src={style.image}
-                        alt=""
-                        loading="lazy"
-                        className="aspect-square w-full object-cover brightness-90 transition-all duration-[1200ms] ease-out group-hover:scale-110 group-hover:brightness-110 motion-reduce:transition-none"
-                      />
-                    </span>
-                    <span className="mt-5 block font-serif text-xl leading-snug text-cream/80 transition-colors duration-500 group-hover:text-cream">
-                      {style.name}
-                    </span>
-                    {/* Always visible, not revealed on hover: there is no
-                        hover on a phone, and this is the only thing that says
-                        the squares can be opened. */}
-                    <span className="mt-2 block text-[0.7rem] uppercase tracking-[0.22em] text-cream/45 transition-colors duration-500 group-hover:text-cream/80">
-                      See an example
+                    <img
+                      src={style.image}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover brightness-[0.8]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 block p-5 text-cream">
+                      <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/65">
+                        {style.label}
+                      </span>
+                      <span className="mt-2 block font-serif text-xl leading-tight">
+                        {style.name}
+                      </span>
                     </span>
                   </button>
                 </li>

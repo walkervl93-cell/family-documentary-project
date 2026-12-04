@@ -29,6 +29,7 @@ export const WHAT_WE_OFFER = `We come to you, sit down and go through your old p
 export const DOCUMENTARY_STYLES = [
   {
     id: 'subject_centered',
+    label: 'Interview',
     name: 'Subject-Centered Interview',
     copy: "A filmed and edited, in-depth interview with your subject. No additional media, just their story in their own words. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
     image: '/images/tfdp-website-image-02.jpg',
@@ -36,6 +37,7 @@ export const DOCUMENTARY_STYLES = [
   },
   {
     id: 'subject_with_media',
+    label: 'Interview + archive',
     name: 'Subject Interview with Digitized Media',
     copy: "A filmed interview enhanced with your family's photos and videos, digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
     image: '/images/tfdp-website-image-11.jpg',
@@ -43,6 +45,7 @@ export const DOCUMENTARY_STYLES = [
   },
   {
     id: 'audio',
+    label: 'Voice only',
     name: 'Audio Interview',
     copy: 'For anyone who would rather talk than be filmed. Delivered either as a Ken Burns-style film, their voice over panning photographs and clips, or as the recording with a full written transcript.',
     image: '/images/tfdp-website-image-10.jpg',
