@@ -26,6 +26,25 @@ function loadIframeApi(): Promise<void> {
 }
 
 /**
+ * Turns the caption track off and keeps it off.
+ *
+ * Both names are tried because the player uses 'cc' for its old Flash-era
+ * module and 'captions' for the HTML5 one, and which one is live depends on
+ * the player build you get. Calling it for a module that is not there is
+ * harmless, and the whole thing is wrapped because an unloadModule on a
+ * player mid-teardown throws.
+ */
+function dropCaptions(player: any) {
+  try {
+    player.unloadModule('captions')
+    player.unloadModule('cc')
+    player.setOption?.('captions', 'track', {})
+  } catch {
+    // Player is gone or not ready. Nothing to turn off.
+  }
+}
+
+/**
  * A YouTube video used as silent moving wallpaper: no controls, no chrome, no
  * sound, running forever.
  *
@@ -78,16 +97,24 @@ export default function LoopingYouTube({
           rel: 0,
           iv_load_policy: 3,
           fs: 0,
+          // Off by request, and honoured inconsistently: a viewer who has
+          // captions switched on in their own YouTube settings gets them
+          // anyway. unloadModule below is what actually does it.
+          cc_load_policy: 0,
         },
         events: {
           onReady: (e: any) => {
             e.target.mute()
             e.target.playVideo()
+            dropCaptions(e.target)
             if (controlRef) controlRef.current = e.target
           },
-          // 0 is ENDED. Restarting here is what replaces loop=1.
           onStateChange: (e: any) => {
+            // 0 is ENDED. Restarting here is what replaces loop=1.
             if (e.data === 0) e.target.seekTo(0, true)
+            // The captions module is reloaded when playback (re)starts, so
+            // dropping it once on ready is not enough.
+            if (e.data === 1 || e.data === 0) dropCaptions(e.target)
           },
         },
       })
