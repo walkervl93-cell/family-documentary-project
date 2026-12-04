@@ -24,30 +24,29 @@ export const WHAT_WE_OFFER = `We come to you, sit down and go through your old p
 // digitized media, or both, delivered as a documentary. videoKey points at a
 // short looping example clip in MEDIA; leave that entry blank until a real
 // clip is ready and the card will show a placeholder instead.
+// Three cards, not four. The two audio options are one choice with two
+// deliverables, so they share a square and the copy names both.
 export const DOCUMENTARY_STYLES = [
   {
     id: 'subject_centered',
     name: 'Subject-Centered Interview',
     copy: "A filmed and edited, in-depth interview with your subject. No additional media, just their story in their own words. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
+    image: '/images/tfdp-website-image-02.jpg',
     videoKey: 'styleSubjectCentered',
   },
   {
     id: 'subject_with_media',
     name: 'Subject Interview with Digitized Media',
     copy: "A filmed interview enhanced with your family's photos and videos, digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
+    image: '/images/tfdp-website-image-11.jpg',
     videoKey: 'styleWithDigitizedMedia',
   },
   {
-    id: 'audio_ken_burns',
-    name: 'Audio Interview with Ken Burns-Style Media Overlay',
-    copy: 'An audio-only interview paired with panning, animated photos and video clips for a documentary look.',
+    id: 'audio',
+    name: 'Audio Interview',
+    copy: 'For anyone who would rather talk than be filmed. Delivered either as a Ken Burns-style film, their voice over panning photographs and clips, or as the recording with a full written transcript.',
+    image: '/images/tfdp-website-image-10.jpg',
     videoKey: 'styleAudioKenBurns',
-  },
-  {
-    id: 'audio_transcript',
-    name: 'Audio Interview with Transcript',
-    copy: 'An audio-only interview delivered with a full written transcript.',
-    videoKey: 'styleAudioTranscript',
   },
 ] as const
 

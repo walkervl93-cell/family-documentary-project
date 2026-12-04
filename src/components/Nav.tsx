@@ -14,17 +14,63 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { pathname, hash } = useLocation()
 
   // Tapping a link navigates without unmounting the header, so the panel
   // would otherwise stay open over the page you just asked for.
   useEffect(() => setOpen(false), [pathname, hash])
 
+  // The home page opens on a full-screen film, so the header sits on the
+  // film rather than above it, and only takes a background once the film has
+  // scrolled away. It stays fixed in both states: switching between fixed and
+  // sticky would hand its height back to the layout and jolt the page.
+  const overlay = pathname === '/home'
+  const clear = overlay && !scrolled && !open
+
+  useEffect(() => {
+    if (!overlay) {
+      setScrolled(false)
+      return
+    }
+    let frame = 0
+    function onScroll() {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        // The stage is two screens tall and dark throughout, so the header
+        // stays on the film for both and only takes a background once the
+        // page turns back to cream.
+        setScrolled(window.scrollY > window.innerHeight * 1.75)
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [overlay])
+
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/95 backdrop-blur">
+    <header
+      className={`z-40 transition-colors duration-500 ${
+        overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+      } ${
+        clear
+          ? 'border-b border-transparent bg-transparent text-cream'
+          : 'border-b border-ink/10 bg-cream/95 backdrop-blur'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <NavLink to="/home" aria-label={BRAND.name}>
-          <img src={logo} alt={BRAND.name} className="h-8 w-auto md:h-11" />
+          {/* The mark is drawn in ink, so over the film it has to be flipped
+              to read at all. */}
+          <img
+            src={logo}
+            alt={BRAND.name}
+            className={`h-8 w-auto md:h-11 ${clear ? 'invert' : ''}`}
+          />
         </NavLink>
 
         <nav className="hidden items-center gap-6 text-sm uppercase tracking-wide md:flex">
@@ -33,7 +79,9 @@ export default function Nav() {
               key={l.to}
               to={l.to}
               className={({ isActive }) =>
-                `transition-colors hover:text-navy ${isActive ? 'text-navy' : 'text-ink/80'}`
+                clear
+                  ? `transition-colors hover:text-cream ${isActive ? 'text-cream' : 'text-cream/70'}`
+                  : `transition-colors hover:text-navy ${isActive ? 'text-navy' : 'text-ink/80'}`
               }
             >
               {l.label}
@@ -46,13 +94,21 @@ export default function Nav() {
               things a visitor is most likely to want. */}
           <Link
             to="/home#book-consult"
-            className="whitespace-nowrap rounded-full bg-navy px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide text-cream hover:bg-ink sm:px-4 sm:py-2 sm:text-xs"
+            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
+              clear
+                ? 'border border-cream/50 text-cream hover:border-cream'
+                : 'bg-navy text-cream hover:bg-ink'
+            }`}
           >
             Book a Consult
           </Link>
           <a
             href={BRAND.phoneHref}
-            className="whitespace-nowrap rounded-full bg-ink px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide text-cream hover:bg-navy sm:px-4 sm:py-2 sm:text-xs"
+            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
+              clear
+                ? 'border border-cream/50 text-cream hover:border-cream'
+                : 'bg-ink text-cream hover:bg-navy'
+            }`}
           >
             {BRAND.phone}
           </a>
@@ -61,7 +117,9 @@ export default function Nav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="-mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-full text-ink hover:bg-ink/5 md:hidden"
+            className={`-mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-full md:hidden ${
+              clear ? 'text-cream hover:bg-cream/10' : 'text-ink hover:bg-ink/5'
+            }`}
           >
             {/* Three bars that fold into an X, rather than swapping glyphs, so
                 the button doesn't jump as it changes state. */}
