@@ -18,10 +18,19 @@ import LoopingYouTube from './LoopingYouTube'
 export default function FeatureStage({
   youtubeId,
   paragraphs,
+  maxVeil = 0.6,
+  children,
 }: {
   youtubeId: string
   /** Set over the second screen, centred, in cream. */
-  paragraphs: string[]
+  paragraphs?: string[]
+  /**
+   * How much darker the film gets by the second screen, added to the 0.2 it
+   * starts at. A paragraph needs less than a section full of small type.
+   */
+  maxVeil?: number
+  /** A whole section for the second screen, instead of paragraphs. */
+  children?: React.ReactNode
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const wordsRef = useRef<HTMLDivElement>(null)
@@ -50,7 +59,7 @@ export default function FeatureStage({
         const t = Math.min(Math.max(-el.getBoundingClientRect().top / vh, 0), 1)
         // Light to begin with, so the film reads as a film, then deep enough
         // that cream type sits comfortably on it.
-        setVeil(0.2 + t * 0.6)
+        setVeil(0.2 + t * maxVeil)
       })
     }
     onScroll()
@@ -59,7 +68,7 @@ export default function FeatureStage({
       window.removeEventListener('scroll', onScroll)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [maxVeil])
 
   // Both ways, like the cards: the words arrive coming down and settle back
   // out going up.
@@ -106,10 +115,28 @@ export default function FeatureStage({
           </button>
         </section>
 
-        {/* Screen two: the words, over the same film. */}
+        {/* Screen two: the words, or a whole section, over the same film. */}
         <section className="flex min-h-screen items-center justify-center px-6 py-24">
+          {children ? (
+            <div
+              ref={wordsRef}
+              className="w-full"
+              style={
+                still
+                  ? undefined
+                  : {
+                      opacity: shown ? 1 : 0,
+                      translate: shown ? '0 0' : '0 28px',
+                      transition:
+                        'opacity 1200ms ease-out, translate 1200ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }
+              }
+            >
+              {children}
+            </div>
+          ) : (
           <div ref={wordsRef} className="mx-auto max-w-3xl text-center">
-            {paragraphs.map((para, i) => (
+            {(paragraphs ?? []).map((para, i) => (
               <p
                 key={para}
                 style={
@@ -132,6 +159,7 @@ export default function FeatureStage({
               </p>
             ))}
           </div>
+          )}
         </section>
       </div>
     </div>

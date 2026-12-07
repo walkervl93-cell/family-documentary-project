@@ -1,6 +1,6 @@
 import ProcessTimeline from '../components/ProcessTimeline'
 import QuestionList from '../components/QuestionList'
-import YouTubeEmbed from '../components/YouTubeEmbed'
+import FeatureStage from '../components/FeatureStage'
 import ConsultCta from '../components/ConsultCta'
 import {
   DOCUMENTARY_PROCESS,
@@ -57,40 +57,24 @@ export default function OurProcess() {
         </div>
       </section>
 
-      <section className="media-wide pb-20 pt-32 sm:pt-48">
-        <YouTubeEmbed
-          id={YOUTUBE.ourProcessFeature}
-          title="A Family Documentary Project film"
-          placeholder="Feature video"
-        />
-      </section>
-
-      {/* Questions on the left, a scanned print on the right. The answers
-          open on hover with the same motion as the timeline above, so the
-          two halves of the page move the same way. */}
-      <section className="bg-ink text-cream">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+      {/* Ola's film full screen, then still running behind the questions.
+          A heavier veil than Edward's: a wall of small type needs more than
+          a paragraph does. */}
+      <FeatureStage youtubeId={YOUTUBE.ourProcessFeature} maxVeil={0.72}>
+        <div className="mx-auto max-w-6xl text-cream">
           <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy-soft">
             Before you book
           </p>
           <h2 className="text-center text-3xl sm:text-4xl">What to Expect</h2>
 
-          <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
+          {/* The scanned print that used to sit beside this is gone: the
+              film is the picture now, and two images behind one list is
+              one too many. */}
+          <div className="mx-auto mt-12 max-w-3xl">
             <QuestionList items={WHAT_TO_EXPECT} />
-
-            {/* Sticky so the photograph stays put while the list is read;
-                the list is much the taller column. */}
-            <div className="lg:sticky lg:top-28">
-              <img
-                src={MEDIA.expectImage}
-                alt="A scanned class photograph, the date written on a board held up in the front row"
-                loading="lazy"
-                className="w-full rounded-2xl object-cover shadow-2xl shadow-black/40"
-              />
-            </div>
           </div>
         </div>
-      </section>
+      </FeatureStage>
 
       <ConsultCta
         line="Click here to book a consult"
