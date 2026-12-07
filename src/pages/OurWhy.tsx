@@ -6,7 +6,7 @@ import { MEDIA, YOUTUBE, OUR_WHY_TITLE, OUR_WHY_BEFORE, OUR_WHY_AFTER } from '..
 export default function OurWhy() {
   return (
     <>
-      <section className="mx-auto max-w-3xl px-6 pb-16 pt-20 text-center">
+      <section className="mx-auto max-w-3xl px-6 py-28 text-center">
         <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy">Our Why</p>
         <h1 className="text-center text-4xl leading-tight sm:text-5xl">{OUR_WHY_TITLE}</h1>
         <div className="mt-8 grid gap-6 text-left">
@@ -18,7 +18,7 @@ export default function OurWhy() {
         </div>
       </section>
 
-      <section className="media-wide pb-16">
+      <section className="media-wide pb-28">
         <YouTubeEmbed
           id={YOUTUBE.ourWhyFeature}
           title="A Family Documentary Project film"
@@ -26,7 +26,7 @@ export default function OurWhy() {
         />
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16">
+      <section className="mx-auto max-w-3xl px-6 pb-28">
         <div className="grid gap-6 text-left">
           {OUR_WHY_AFTER.map((para) => (
             <p key={para} className="font-serif text-xl leading-relaxed">
@@ -39,7 +39,7 @@ export default function OurWhy() {
       {/* The thesis the story above is about. The YouTube upload, not the
           file in public/videos: that one is 640x360 with NO AUDIO, cut down
           to run as a muted background, and these men need to be heard. */}
-      <section className="media-wide pb-20">
+      <section className="media-wide pb-28">
         <p className="mb-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy">
           The senior thesis
         </p>
@@ -58,9 +58,9 @@ export default function OurWhy() {
       </section>
 
 
-      <ConsultCta line="Click here to book a consult" />
+      <ConsultCta />
 
-      <section className="py-16">
+      <section className="pt-28">
         <Gallery images={MEDIA.documentariesGallery} />
       </section>
     </>

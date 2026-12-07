@@ -90,9 +90,11 @@ export default function YouTubeEmbed({
           />
         )}
         <span className="absolute inset-0 bg-ink/25 transition-colors group-hover:bg-ink/10" />
-        <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-navy/90 transition-transform group-hover:scale-110">
-          {/* Our own play button, not YouTube's mark. */}
-          <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-cream" aria-hidden="true">
+        {/* A hairline ring and a thin mark, not a filled disc. A solid
+            navy circle on a film still is the one thing left on the site
+            that looks like a widget rather than a film. */}
+        <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cream/70 transition-colors duration-500 group-hover:border-cream group-hover:bg-cream/10">
+          <svg viewBox="0 0 24 24" className="ml-1 h-5 w-5 fill-cream" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
           </svg>
         </span>

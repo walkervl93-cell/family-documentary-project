@@ -32,7 +32,7 @@ export default function OurProcess() {
           <div className="mx-auto mt-8 grid max-w-2xl gap-5">
             {OUR_PROCESS_INTRO.map((para, i) => (
               <Reveal key={para} from="bottom" delay={350 + i * 300}>
-                <p className="font-serif text-xl leading-relaxed text-cream/90">{para}</p>
+                <p className="mx-auto max-w-[62ch] text-left font-serif text-xl leading-relaxed text-cream/90">{para}</p>
               </Reveal>
             ))}
           </div>
@@ -42,7 +42,7 @@ export default function OurProcess() {
       {/* One screen, no inner scrolling: the whole process is meant to be
           taken in at once. Plain ground now that the album is up at the top;
           two scanned backdrops on one page was one too many. */}
-      <section className="flex min-h-screen items-center py-16">
+      <section className="flex min-h-screen items-center py-28">
         <div className="media-wide">
           {/* The drawing belongs with the steps rather than with the title:
               this is the part of the page about how the work is done. Not
@@ -54,11 +54,7 @@ export default function OurProcess() {
               className="mx-auto mb-10 w-56 sm:w-64"
             />
           ) : null}
-          <h2 className="text-center font-serif text-3xl sm:text-4xl">How we Work</h2>
-          {/* The steps give nothing away until you point at one, so say so. */}
-          <p className="mb-12 mt-4 text-center text-[0.7rem] uppercase tracking-[0.2em] text-ink/45">
-            Hover to read more
-          </p>
+          <h2 className="mb-14 text-center font-serif text-3xl sm:text-4xl">How we Work</h2>
           <ProcessTimeline steps={DOCUMENTARY_PROCESS} />
         </div>
       </section>
@@ -83,11 +79,10 @@ export default function OurProcess() {
       </FeatureStage>
 
       <ConsultCta
-        line="Click here to book a consult"
         sub="A short call, phone or video. Nothing to prepare, and nothing booked at the end of it unless you want it to be."
       />
 
-      <section className="py-16">
+      <section className="pt-28">
         <Gallery images={MEDIA.processGallery} />
       </section>
     </>

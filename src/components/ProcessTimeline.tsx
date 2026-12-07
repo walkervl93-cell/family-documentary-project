@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface Step {
   step: string
@@ -20,8 +20,12 @@ interface Step {
  * steps above and below are pushed along the line to make room rather than a
  * card floating over them.
  *
- * Hover drives it on a pointer and tap on a touch screen, where hover either
- * does not exist or sticks until you tap elsewhere.
+ * The first step opens itself as the list comes into view. That is what
+ * replaced the "hover to read more" line: showing one open is a better
+ * explanation of a list that opens than a sentence saying so, and it means
+ * a touch screen, where there is no hover at all, is not left looking at
+ * eight names and no way in. Pointing at any step takes over from there, and
+ * once someone has, the list does not snatch it back.
  *
  * Set in ink on the page's own ground. It used to be cream over a darkened
  * photograph, and the glow that marked the active step went with it: a glow
@@ -30,9 +34,33 @@ interface Step {
  */
 export default function ProcessTimeline({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState<number | null>(null)
+  const listRef = useRef<HTMLOListElement>(null)
+  // Set the moment anyone points at a step. After that the list has been
+  // taken over and the opening flourish must not fire again over the top.
+  const touched = useRef(false)
+
+  useEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !touched.current) setActive(0)
+      },
+      // A third of the way up the window, so the step opens where it will be
+      // watched opening rather than down in the corner.
+      { threshold: 0, rootMargin: '0px 0px -33% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  function choose(i: number | null) {
+    touched.current = true
+    setActive(i)
+  }
 
   return (
-    <ol className="relative mx-auto w-full max-w-5xl">
+    <ol ref={listRef} className="relative mx-auto w-full max-w-5xl">
       {/* One rule for the whole list, on the column boundary. */}
       <span
         aria-hidden="true"
@@ -44,11 +72,11 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
         return (
           <li
             key={s.step}
-            onMouseEnter={() => setActive(i)}
-            onMouseLeave={() => setActive((cur) => (cur === i ? null : cur))}
-            onFocus={() => setActive(i)}
-            onBlur={() => setActive((cur) => (cur === i ? null : cur))}
-            onClick={() => setActive((cur) => (cur === i ? null : i))}
+            onMouseEnter={() => choose(i)}
+            onMouseLeave={() => choose(active === i ? null : active)}
+            onFocus={() => choose(i)}
+            onBlur={() => choose(active === i ? null : active)}
+            onClick={() => choose(active === i ? null : i)}
             className="relative grid cursor-pointer grid-cols-2 items-center"
             tabIndex={0}
             aria-expanded={on}

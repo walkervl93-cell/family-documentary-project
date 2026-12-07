@@ -30,6 +30,21 @@ h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
 }
 
+/* Cormorant is a high-contrast serif, and at display sizes it is set too
+   loose by default: the letters stand apart and the lines sit far enough
+   apart to read as separate thoughts. Negative tracking and tighter leading
+   are what make it look typeset rather than merely chosen. Headings only —
+   body copy at 16 to 20px wants the space it already has. */
+h1, h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+h3 {
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+
 @layer components {
   .input {
     @apply w-full rounded-lg border border-ink/15 bg-white/70 px-4 py-3 text-sm placeholder:text-ink/40 focus:border-navy focus:outline-none;

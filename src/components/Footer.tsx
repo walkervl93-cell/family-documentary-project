@@ -1,9 +1,14 @@
 import { BRAND, CLOSING_CTA } from '../data/content'
 import logo from '../assets/logo.png'
 
+/**
+ * No top margin on the footer. Every page now ends on the full-bleed photo
+ * band, and a strip of cream between the band and the footer read as a gap
+ * rather than as space.
+ */
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-ink/10 bg-ink text-cream">
+    <footer className="border-t border-ink/10 bg-ink text-cream">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <p className="max-w-2xl font-serif text-xl leading-relaxed">{CLOSING_CTA}</p>
 

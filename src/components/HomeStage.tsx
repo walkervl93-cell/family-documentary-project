@@ -48,8 +48,6 @@ const CLIMB = 'cubic-bezier(0.28, 0.3, 0.45, 1)'
 export default function HomeStage() {
   const [veil, setVeil] = useState(0.3)
   const [titleFade, setTitleFade] = useState(1)
-  const playerRef = useRef<any>(null)
-  const [muted, setMuted] = useState(true)
   const [open, setOpen] = useState<Style | null>(null)
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
@@ -107,25 +105,17 @@ export default function HomeStage() {
     }
   }, [])
 
-  function toggleSound() {
-    const yt = playerRef.current
-    if (!yt) return
-    if (muted) {
-      yt.unMute()
-      yt.setVolume(100)
-    } else {
-      yt.mute()
-    }
-    setMuted(!muted)
-  }
-
   return (
     <div className="relative bg-ink">
       {/* The pinned film. aria-hidden because it carries no information that
           is not also in the text over it. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Rembert's film, silent and looping. */}
-        <LoopingYouTube id={YOUTUBE.homeHero} controlRef={playerRef} />
+        {/* No sound control here. Rembert's film is the wallpaper the page
+            opens on, and the one place a visitor is offered sound is
+            Edward's, further down, which is the better interview to hear.
+            This card also opens the same film with its own player. */}
+        <LoopingYouTube id={YOUTUBE.homeHero} />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink"
@@ -142,7 +132,7 @@ export default function HomeStage() {
 
       <div className="relative -mt-[100vh]">
         {/* Screen one: the film, and as little else as possible. */}
-        <section className="relative flex h-screen flex-col items-center justify-end px-6 pb-24 text-center text-cream sm:pb-32">
+        <section className="relative flex h-screen flex-col items-center justify-end px-6 pb-28 text-center text-cream">
           {/* The whole hero line fades as it rises, rather than simply
               scrolling off the top. A real box, not display:contents, since
               opacity needs something to apply to. */}
@@ -164,24 +154,13 @@ export default function HomeStage() {
             </Link>
           </div>
 
-          {/* The film starts silent because no browser will autoplay sound,
-              and this is now the only place it plays, so there has to be a
-              way to hear it. */}
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-            className="absolute bottom-8 right-8 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
-          >
-            {muted ? 'Sound on' : 'Sound off'}
-          </button>
         </section>
 
         {/* Screen two: the same film still running, darker, with the four
             ways a documentary can be made laid over it. Nothing else: the
             heading and the paragraph that used to sit here have moved down
             to the cream, where they are read rather than squinted at. */}
-        <section className="flex min-h-screen flex-col justify-center px-4 pb-24 pt-32 text-cream sm:px-6 sm:pt-28">
+        <section className="flex min-h-screen flex-col justify-center px-4 py-28 text-cream sm:px-6">
           {/* 85% of the window, which is the share of the page Rolex gives
               these, rather than a fixed column. */}
           <div className="mx-auto w-full max-w-[1700px] sm:w-[85%]">
@@ -393,14 +372,6 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
       />
-      {/* A permanent wash along the bottom edge, under the one line that is
-          always on show. Without it that line would be sitting on whatever
-          the clip happened to be doing. */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 to-transparent"
-      />
-
       <span className="absolute inset-x-0 bottom-0 block p-6 text-center text-cream">
         {/* The label and the name arrive on hover. They keep their space at
             rest, invisible, so nothing jumps when they appear. */}
@@ -413,11 +384,6 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
           </span>
         </span>
 
-        {/* Always on show. There is no hover on a phone, and this is the only
-            thing that says a card can be opened at all. */}
-        <span className="mt-3 block text-[0.6rem] uppercase tracking-[0.25em] text-cream/60 transition-colors duration-500 group-hover:text-cream">
-          Click to View
-        </span>
       </span>
     </>
   )

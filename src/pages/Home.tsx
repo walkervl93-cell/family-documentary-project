@@ -15,13 +15,13 @@ export default function Home() {
 
       {/* Out of the film and onto the page. Over the footage this was a
           wall of small type fighting a moving picture behind it. */}
-      <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center">
+      <section className="mx-auto max-w-3xl px-6 py-28 text-center">
         {/* Title first, paragraph a beat later, both dissolving upward. */}
         <Reveal from="bottom">
           <h2 className="font-serif text-3xl sm:text-4xl">A documentary that fits your family</h2>
         </Reveal>
         <Reveal from="bottom" delay={350}>
-          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
+          <p className="mx-auto mt-6 max-w-[62ch] text-left leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
         </Reveal>
       </section>
 
@@ -31,12 +31,11 @@ export default function Home() {
 
 
       <ConsultCta
-        line="Click here to book a consult"
         sub="Tell us when you are free and we will be in touch."
       />
 
       {/* Edge to edge: the band is the full width of the window. */}
-      <section className="py-16">
+      <section className="pt-28">
         <Gallery images={MEDIA.homeGallery} />
       </section>
     </>

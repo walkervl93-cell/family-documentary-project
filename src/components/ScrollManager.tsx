@@ -7,9 +7,26 @@ import { useLocation } from 'react-router-dom'
  * scroll position when you move to a new page. So links like
  * "/#book-consult" from the header appear to do nothing at all. This puts
  * both behaviours back.
+ *
+ * It also sets the page title, for the same reason: on a single-page app the
+ * title is written once in index.html and then never changes, so every page
+ * shares one, and a browser tab, a bookmark and a history entry all say the
+ * same thing wherever you are.
  */
+
+const TITLES: Record<string, string> = {
+  '/': 'The Family Documentary Project — An ode to family',
+  '/our-why': 'Our Why — The Family Documentary Project',
+  '/our-process': 'Our Process — The Family Documentary Project',
+  '/intake': 'Your Interview — The Family Documentary Project',
+  '/portal': 'Your Project — The Family Documentary Project',
+}
 export default function ScrollManager() {
   const { pathname, hash, key } = useLocation()
+
+  useEffect(() => {
+    document.title = TITLES[pathname] ?? 'The Family Documentary Project'
+  }, [pathname])
 
   useEffect(() => {
     if (!hash) {

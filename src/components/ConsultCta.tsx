@@ -18,7 +18,7 @@ import type { BookingServiceType } from '../lib/database.types'
  */
 export default function ConsultCta({
   serviceType = 'documentary',
-  line = 'Click here to book a consult',
+  line = 'Book a consult',
   sub,
   video = MEDIA.homeHeroVideo,
 }: {
@@ -41,7 +41,7 @@ export default function ConsultCta({
   }, [hash, key])
 
   return (
-    <section id="book-consult" className="scroll-mt-28 px-6 py-24 text-center">
+    <section id="book-consult" className="scroll-mt-28 px-6 py-44 text-center">
       {/* Falls in from above, slowly. The line under it follows. */}
       <Reveal from="top" duration={1500} distance={44}>
         <button

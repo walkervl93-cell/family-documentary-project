@@ -116,7 +116,7 @@ export default function FeatureStage({
         </section>
 
         {/* Screen two: the words, or a whole section, over the same film. */}
-        <section className="flex min-h-screen items-center justify-center px-6 py-24">
+        <section className="flex min-h-screen items-center justify-center px-6 py-28">
           {children ? (
             <div
               ref={wordsRef}
@@ -135,7 +135,7 @@ export default function FeatureStage({
               {children}
             </div>
           ) : (
-          <div ref={wordsRef} className="mx-auto max-w-3xl text-center">
+          <div ref={wordsRef} className="mx-auto max-w-3xl">
             {(paragraphs ?? []).map((para, i) => (
               <p
                 key={para}
@@ -153,7 +153,7 @@ export default function FeatureStage({
                 // Cream rather than pure white: it is the type colour used
                 // everywhere else on ink, and white would be the only thing
                 // on the site shouting.
-                className="mt-6 font-serif text-xl leading-relaxed text-cream first:mt-0 sm:text-2xl"
+                className="mx-auto mt-6 max-w-[62ch] text-left font-serif text-xl leading-relaxed text-cream first:mt-0 sm:text-2xl"
               >
                 {para}
               </p>
