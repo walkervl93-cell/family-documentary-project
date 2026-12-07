@@ -49,25 +49,23 @@ export default function Gallery({ images }: { images: string[] }) {
             // of eleven, about half a row of seven, which is the proportion
             // that leaves the slivers wide enough to read as pictures.
             style={{ flexGrow: i === active ? 6 : 1 }}
-            className="group relative h-full basis-0 overflow-hidden bg-ink transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
+            className="group relative h-full basis-0 overflow-hidden transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
           >
             <img
               src={src}
               alt=""
               loading={i < 4 ? 'eager' : 'lazy'}
               onError={() => setBroken((prev) => ({ ...prev, [src]: true }))}
-              // The open one is contained, not covered: these are family
-              // photographs of every shape, and filling a panel taller than
-              // the picture takes the tops of people's heads off. Contained,
-              // the whole frame is there whatever its proportions, with ink
-              // at the sides where it does not reach.
-              //
-              // The slivers stay covered. A contained photograph in a 90px
-              // column would be a postage stamp floating in black.
-              className={`absolute inset-0 h-full w-full transition-[filter] duration-700 ${
-                i === active
-                  ? 'object-contain brightness-100'
-                  : 'object-cover brightness-[0.72] group-hover:brightness-90'
+              // Filled, never letterboxed, but cropped from a quarter of
+              // the way down rather than the middle. A tall panel holding a
+              // landscape photograph has to lose something off the top or
+              // the bottom, and in a family photograph the faces are in the
+              // upper half while the lower half is laps, rugs and floor.
+              // Horizontally it stays centred: a portrait photograph losing
+              // its sides loses background, not people.
+              style={{ objectPosition: '50% 25%' }}
+              className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 ${
+                i === active ? 'brightness-100' : 'brightness-[0.72] group-hover:brightness-90'
               }`}
             />
           </button>
