@@ -1,4 +1,6 @@
 import ProcessTimeline from '../components/ProcessTimeline'
+import SlideshowBackground from '../components/SlideshowBackground'
+import Reveal from '../components/Reveal'
 import QuestionList from '../components/QuestionList'
 import FeatureStage from '../components/FeatureStage'
 import ConsultCta from '../components/ConsultCta'
@@ -13,41 +15,24 @@ import {
 export default function OurProcess() {
   return (
     <>
-      {/* The scanned album is the ground the page opens on now, rather than
-          a backdrop halfway down it. */}
+      {/* The archive itself is the ground the page opens on, cross-fading
+          rather than sitting still: the same slideshow that used to run
+          behind the Giving Back sign-up. */}
       <section className="relative overflow-hidden bg-ink">
-        <img
-          src={MEDIA.processBackdrop}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <SlideshowBackground images={MEDIA.givingBackSlideshow} />
         {/* Heavy enough that cream type sits on it without a fight. */}
         <div className="absolute inset-0 bg-ink/80" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center text-cream">
-          {/* Centred over the eyebrow, so the top of the page reads as one
-              stack: drawing, label, title, paragraph. */}
-          {MEDIA.processSetupImage ? (
-            <img
-              src={MEDIA.processSetupImage}
-              alt="A documentary set-up in a living room: a lantern softbox, a panel light, three cameras on tripods and two armchairs"
-              // Inverted: the drawing is a dark pencil line on nothing, which
-              // on a dark ground would be a dark line on a dark ground. The
-              // SVG is transparent, so inverting flips the ink and leaves the
-              // paper alone.
-              className="mx-auto mb-8 w-56 invert sm:w-64"
-            />
-          ) : null}
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-navy-soft">
-            How we work
-          </p>
-          <h1 className="text-4xl leading-tight sm:text-5xl">Our Process</h1>
-          <div className="mx-auto mt-6 grid max-w-2xl gap-5">
-            {OUR_PROCESS_INTRO.map((para) => (
-              <p key={para} className="font-serif text-xl leading-relaxed text-cream/90">
-                {para}
-              </p>
+        <div className="relative mx-auto max-w-4xl px-6 py-28 text-center text-cream">
+          {/* Title first, then each paragraph a beat behind the last. */}
+          <Reveal from="bottom">
+            <h1 className="text-4xl leading-tight sm:text-5xl">Our Process</h1>
+          </Reveal>
+          <div className="mx-auto mt-8 grid max-w-2xl gap-5">
+            {OUR_PROCESS_INTRO.map((para, i) => (
+              <Reveal key={para} from="bottom" delay={350 + i * 300}>
+                <p className="font-serif text-xl leading-relaxed text-cream/90">{para}</p>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -58,8 +43,19 @@ export default function OurProcess() {
           two scanned backdrops on one page was one too many. */}
       <section className="flex min-h-screen items-center py-16">
         <div className="media-wide">
+          {/* The drawing belongs with the steps rather than with the title:
+              this is the part of the page about how the work is done. Not
+              inverted here — it is back on cream, drawn in its own ink. */}
+          {MEDIA.processSetupImage ? (
+            <img
+              src={MEDIA.processSetupImage}
+              alt="A documentary set-up in a living room: a lantern softbox, a panel light, three cameras on tripods and two armchairs"
+              className="mx-auto mb-10 w-56 sm:w-64"
+            />
+          ) : null}
+          <h2 className="text-center font-serif text-3xl sm:text-4xl">How we Work</h2>
           {/* The steps give nothing away until you point at one, so say so. */}
-          <p className="mb-10 text-center text-[0.7rem] uppercase tracking-[0.2em] text-ink/45">
+          <p className="mb-12 mt-4 text-center text-[0.7rem] uppercase tracking-[0.2em] text-ink/45">
             Hover to read more
           </p>
           <ProcessTimeline steps={DOCUMENTARY_PROCESS} />
