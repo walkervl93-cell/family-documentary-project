@@ -200,6 +200,7 @@ export default function HomeStage() {
  */
 function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) {
   const film = 'exampleYouTube' in style ? style.exampleYouTube : ''
+  const localFilm = 'exampleVideo' in style ? style.exampleVideo : ''
 
   // Esc closes, and the page behind must not scroll while this is open.
   useEffect(() => {
@@ -238,13 +239,27 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
           </button>
         </div>
 
-        <YouTubeEmbed
-          id={film}
-          title={`A film in the ${style.name} style`}
-          placeholder="Example film"
-          square
-          eager
-        />
+        {localFilm ? (
+          // Not muted and not autoplaying: someone who clicked a card and
+          // waited for a dialog has asked to watch this, and the whole point
+          // of the style is the voice over the photographs.
+          <video
+            src={localFilm}
+            controls
+            autoPlay
+            playsInline
+            preload="auto"
+            className="w-full bg-ink"
+          />
+        ) : (
+          <YouTubeEmbed
+            id={film}
+            title={`A film in the ${style.name} style`}
+            placeholder="Example film"
+            square
+            eager
+          />
+        )}
 
         <h3 className="mt-8 font-serif text-2xl sm:text-3xl">{style.name}</h3>
         <p className="mt-4 max-w-2xl leading-relaxed text-cream/75">{style.copy}</p>
@@ -334,13 +349,7 @@ function StyleClip({
   )
 }
 
-/**
- * One card: the clip, and its name arriving over the picture on hover.
- *
- * Two shapes, because two of these open a film and the third goes to the
- * booking form, and a thing that navigates should be a link rather than a
- * button pretending to be one.
- */
+/** One card: the clip, and its name arriving over the picture on hover. */
 function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
   const inner = (
     <>
@@ -369,6 +378,7 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
   const shell =
     'group relative block aspect-[3/5] w-full overflow-hidden rounded-2xl text-left'
 
+  // A card that navigates is a link; a card that opens a film is a button.
   if ('exampleHref' in style && style.exampleHref) {
     return (
       <Link to={style.exampleHref} className={shell} aria-label={style.name}>
@@ -378,7 +388,7 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
   }
 
   return (
-    <button type="button" onClick={onOpen} className={shell} aria-label={style.name}>
+    <button type="button" onClick={onOpen} aria-label={style.name} className={shell}>
       {inner}
     </button>
   )

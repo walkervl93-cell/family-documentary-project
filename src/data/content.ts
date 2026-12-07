@@ -55,7 +55,10 @@ export const DOCUMENTARY_STYLES = [
     image: '/images/tfdp-website-image-10.jpg',
     videoKey: 'styleAudioKenBurns',
     focus: '66% 45%',
-    // No finished example to show yet, so this one asks for the call.
+    // Waiting on Julee's childhood film (JW_CHILDHOOD-AUDIO), which is this
+    // style done properly. It is 459MB in Drive, too large for the repo, so
+    // it needs an unlisted YouTube upload like the other two. Until then
+    // this card asks for the call. Swap exampleHref for exampleYouTube.
     exampleHref: '/#book-consult',
   },
 ] as const
