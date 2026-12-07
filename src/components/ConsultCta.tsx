@@ -109,15 +109,15 @@ function ConsultDialog({
 
       {/* The click-away sits on the scroll container rather than the card, so
           anywhere off the card closes, including the dark margins. */}
-      <div className="relative min-h-full px-4 py-10 sm:px-6" onClick={onClose}>
+      <div className="relative flex min-h-full items-center justify-center px-4 py-4 sm:px-6" onClick={onClose}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="mx-auto w-full max-w-2xl bg-cream p-7 text-left shadow-2xl shadow-black/50 sm:p-10"
+          className="mx-auto w-full max-w-4xl bg-cream p-6 text-left shadow-2xl shadow-black/50 sm:p-8"
         >
-          <div className="mb-6 flex items-start justify-between gap-6">
+          <div className="mb-4 flex items-start justify-between gap-6">
             <div>
-              <h2 className="font-serif text-3xl leading-tight">Book a consult</h2>
-              <p className="mt-2 text-sm text-ink/60">
+              <h2 className="font-serif text-2xl leading-tight sm:text-3xl">Book a consult</h2>
+              <p className="mt-1 text-sm text-ink/60">
                 A short call, phone or video. Nothing to prepare.
               </p>
             </div>
