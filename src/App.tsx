@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Nav from './components/Nav'
 import ScrollManager from './components/ScrollManager'
@@ -6,26 +6,19 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import OurWhy from './pages/OurWhy'
 import OurProcess from './pages/OurProcess'
-import GivingBack from './pages/GivingBack'
 import Intake from './pages/Intake'
 import Portal from './pages/Portal'
 import Admin from './pages/Admin'
 import PictureThis, { PICTURE_THIS_SLUG } from './pages/PictureThis'
 
 function SiteLayout() {
-  // Giving Back ends on its own sign-up card over a full-bleed slideshow. A
-  // second sign-up form immediately under it competes with the one the page
-  // exists for, so that page keeps the header and drops the footer.
-  const { pathname } = useLocation()
-  const hideFooter = pathname === '/giving-back'
-
   return (
     <div className="flex min-h-screen flex-col">
       <Nav />
       <main className="flex-1">
         <Outlet />
       </main>
-      {!hideFooter && <Footer />}
+      <Footer />
     </div>
   )
 }
@@ -43,7 +36,6 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/our-why" element={<OurWhy />} />
             <Route path="/our-process" element={<OurProcess />} />
-            <Route path="/giving-back" element={<GivingBack />} />
             {/* Direct link only: absent from nav and footer, marks itself
                 noindex. */}
             <Route path="/intake" element={<Intake />} />
@@ -56,6 +48,9 @@ export default function App() {
           {/* The splash that used to sit at the root is gone, so the home
               page is the root. /home is in the old site's links. */}
           <Route path="/home" element={<Navigate to="/" replace />} />
+          {/* Giving Back is retired. The URL is in the wild, so it lands on
+              the home page rather than nowhere. */}
+          <Route path="/giving-back" element={<Navigate to="/" replace />} />
           <Route path="/documentaries" element={<Navigate to="/our-why" replace />} />
           <Route path="/digitizing-services" element={<Navigate to="/our-process" replace />} />
           <Route path="/audio" element={<Navigate to="/our-process" replace />} />

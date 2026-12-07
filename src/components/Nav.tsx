@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Link, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { BRAND } from '../data/content'
 import logo from '../assets/logo.png'
 
@@ -9,7 +9,9 @@ const links = [
   { to: '/', label: 'The Documentary' },
   { to: '/our-why', label: 'Our Why' },
   { to: '/our-process', label: 'Our Process' },
-  { to: '/giving-back', label: 'Giving Back' },
+  // In the menu rather than off to the side as a button: it is a place to
+  // go, like the rest, and the dialog opens when the hash lands.
+  { to: '/#book-consult', label: 'Book a Consult' },
 ]
 
 export default function Nav() {
@@ -89,25 +91,14 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Both buttons stay on phones, just tighter — they're the two
-              things a visitor is most likely to want. */}
-          <Link
-            to="/#book-consult"
-            className={`whitespace-nowrap rounded-none px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
-              clear
-                ? 'border border-cream/50 text-cream hover:border-cream'
-                : 'bg-navy text-cream hover:bg-ink'
-            }`}
-          >
-            Book a Consult
-          </Link>
+        <div className="flex items-center gap-4">
+          {/* Plain text, no fill, no border. A phone number in a button
+              reads as a conversion widget rather than a way to reach a
+              person. */}
           <a
             href={BRAND.phoneHref}
-            className={`whitespace-nowrap rounded-none px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
-              clear
-                ? 'border border-cream/50 text-cream hover:border-cream'
-                : 'bg-ink text-cream hover:bg-navy'
+            className={`whitespace-nowrap text-sm tracking-wide transition-colors ${
+              clear ? 'text-cream/80 hover:text-cream' : 'text-ink/70 hover:text-navy'
             }`}
           >
             {BRAND.phone}
