@@ -9,25 +9,24 @@ type Style = (typeof DOCUMENTARY_STYLES)[number]
 /**
  * The staircase.
  *
- * Each card climbs RISE pixels over GLIDE ms, and each starts STEP ms after
- * the one to its left. While all three are climbing, consecutive cards sit
- * RISE * STEP / GLIDE apart: 192 * 400 / 1600, which is 48px, about half an
- * inch. Left leads, centre trails it by a step, right trails that, and they
- * come level as each finishes.
+ * The cards are not moved: they are uncovered. Each one is revealed upward
+ * from its own bottom edge, which stays where it is, so what climbs is the
+ * top edge. Reveal the second a beat after the first and the third a beat
+ * after that, and the three top edges make a flight of steps while the three
+ * bottoms stay in a line, which is exactly what the reference does.
  *
- * That only holds if the easing is close to linear, because the spacing is
- * the difference between two points on the same curve. Hence a gentle curve
- * with a soft landing rather than the long tail used elsewhere: a sharp
- * ease-out would have the first card nearly home while the last had barely
- * moved, which reads as three separate arrivals rather than one flight of
- * steps.
+ * It matters that this is clip-path and not a transform. Scaling a card up
+ * from its bottom edge would squash the picture inside it and then let it
+ * out again; clipping leaves the film at full size throughout and simply
+ * shows more of it.
+ *
+ * While all three are revealing, consecutive top edges sit a card-height x
+ * STEP / GLIDE apart: a quarter of the card, which is the step depth in the
+ * reference. Near-linear easing, because the spacing is the difference
+ * between two points on the same curve and a sharp ease would collapse it.
  */
-const RISE = 320
-const GLIDE = 2000
-const STEP = 300
-// Near enough to linear for the first three quarters that the steps stay
-// even, with just enough curve at the end to land softly rather than stop
-// dead. Measured: the gaps hold within a few pixels of 48 through the climb.
+const GLIDE = 1000
+const STEP = 250
 const CLIMB = 'cubic-bezier(0.28, 0.3, 0.45, 1)'
 
 /**
@@ -201,14 +200,11 @@ export default function HomeStage() {
                     still
                       ? undefined
                       : {
-                          translate: shown ? '0 0' : `0 ${RISE}px`,
-                          opacity: shown ? 1 : 0,
-                          // Two clocks. The climb is slow so the staircase can
-                          // be seen; the fade is quick so there is something
-                          // to see while it climbs rather than three ghosts.
-                          transition:
-                            `translate ${GLIDE}ms ${CLIMB} ${i * STEP}ms,` +
-                            ` opacity 900ms ease-out ${i * STEP}ms`,
+                          // inset(top right bottom left): 100% from the top
+                          // hides it entirely, 0 shows all of it, and the
+                          // bottom edge never moves.
+                          clipPath: shown ? 'inset(0% 0 0 0)' : 'inset(100% 0 0 0)',
+                          transition: `clip-path ${GLIDE}ms ${CLIMB} ${i * STEP}ms`,
                         }
                   }
                 >
