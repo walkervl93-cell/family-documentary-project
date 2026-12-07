@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LoopingYouTube from './LoopingYouTube'
+import YouTubeEmbed from './YouTubeEmbed'
 import { BRAND, DOCUMENTARY_STYLES, MEDIA, YOUTUBE } from '../data/content'
 
 type Style = (typeof DOCUMENTARY_STYLES)[number]
@@ -150,54 +151,33 @@ export default function HomeStage() {
             ways a documentary can be made laid over it. Nothing else: the
             heading and the paragraph that used to sit here have moved down
             to the cream, where they are read rather than squinted at. */}
-        <section className="flex min-h-screen flex-col justify-center px-6 pb-24 pt-32 text-cream sm:pt-28">
-          <div className="mx-auto w-full max-w-6xl">
-            {/* Four cards with air between them, rising one after another
-                as the row comes into view. The delay is per card rather than
-                per card's own observer: one observer on the row means they
-                always arrive in order, left to right, however fast you
-                scroll past.
+        <section className="flex min-h-screen flex-col justify-center px-4 pb-24 pt-32 text-cream sm:px-6 sm:pt-28">
+          {/* 85% of the window, which is the share of the page Rolex gives
+              these, rather than a fixed column. */}
+          <div className="mx-auto w-full max-w-[1700px] sm:w-[85%]">
+            {/* Three tall cards, barely apart, arriving one after another
+                as the row comes into view. The delay is per card but the
+                trigger is one observer on the whole row, so they always
+                arrive in order, left to right, however fast you scroll.
 
                 Each plays its own example clip, silent and looping, which is
                 what these clips were cut for. */}
-            <ul ref={cardsRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul ref={cardsRef} className="grid gap-2 sm:grid-cols-3">
               {DOCUMENTARY_STYLES.map((style, i) => (
                 <li
                   key={style.id}
                   style={{
-                    transitionDelay: `${i * 300}ms`,
-                    // A long tail rather than a linear ease: it leaves
-                    // quickly and arrives slowly, which is what reads as
-                    // floating rather than sliding.
+                    transitionDelay: `${i * 380}ms`,
                     transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
-                  className={`transition-all duration-[2000ms] motion-reduce:transition-none ${
-                    shown ? 'translate-y-0 opacity-100' : 'translate-y-28 opacity-0'
+                  // Mostly a fade. The rise is 40px, not 112: enough to give
+                  // the fade a direction, little enough that what you notice
+                  // is the card appearing rather than travelling.
+                  className={`transition-all duration-[2400ms] motion-reduce:transition-none ${
+                    shown ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpen(style)}
-                    className="group block w-full text-left"
-                  >
-                    {/* Nothing over the picture now: the caption sits below
-                        the frame, so the footage is never covered and the
-                        names are read against the page instead of against
-                        whatever the clip happens to be showing. */}
-                    <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl">
-                      <StyleClip
-                        src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
-                        poster={style.image}
-                        focus={style.focus}
-                      />
-                    </span>
-                    <span className="mt-5 block text-[0.65rem] uppercase tracking-[0.22em] text-cream/55">
-                      {style.label}
-                    </span>
-                    <span className="mt-2 block font-serif text-lg leading-tight text-cream/85 transition-colors duration-500 group-hover:text-cream">
-                      {style.name}
-                    </span>
-                  </button>
+                  <StyleCard style={style} onOpen={() => setOpen(style)} />
                 </li>
               ))}
             </ul>
@@ -211,11 +191,15 @@ export default function HomeStage() {
 }
 
 /**
- * What a square opens: the example clip for that style, large, with the full
+ * What a card opens: a finished film shot in that style, large, with the
  * description and the one thing to do next.
+ *
+ * Not the looping teaser from the card. The teaser is six silent seconds cut
+ * to sit in a frame; someone who clicks wants to see what they would actually
+ * be given.
  */
 function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) {
-  const clip = MEDIA[style.videoKey as keyof typeof MEDIA] as string | undefined
+  const film = 'exampleYouTube' in style ? style.exampleYouTube : ''
 
   // Esc closes, and the page behind must not scroll while this is open.
   useEffect(() => {
@@ -254,18 +238,13 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
           </button>
         </div>
 
-        {clip ? (
-          <video
-            src={clip}
-            autoPlay
-            loop
-            playsInline
-            controls
-            className="w-full bg-ink"
-          />
-        ) : (
-          <img src={style.image} alt="" className="w-full object-cover" />
-        )}
+        <YouTubeEmbed
+          id={film}
+          title={`A film in the ${style.name} style`}
+          placeholder="Example film"
+          square
+          eager
+        />
 
         <h3 className="mt-8 font-serif text-2xl sm:text-3xl">{style.name}</h3>
         <p className="mt-4 max-w-2xl leading-relaxed text-cream/75">{style.copy}</p>
@@ -352,5 +331,55 @@ function StyleClip({
       // square corners and some did not.
       className="absolute inset-0 h-full w-full rounded-2xl object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
     />
+  )
+}
+
+/**
+ * One card: the clip, and its name arriving over the picture on hover.
+ *
+ * Two shapes, because two of these open a film and the third goes to the
+ * booking form, and a thing that navigates should be a link rather than a
+ * button pretending to be one.
+ */
+function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
+  const inner = (
+    <>
+      <StyleClip
+        src={MEDIA[style.videoKey as keyof typeof MEDIA] as string}
+        poster={style.image}
+        focus={style.focus}
+      />
+      {/* Both the scrim and the words are held back until hover, so at rest
+          the card is only the film. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+      />
+      <span className="absolute inset-x-0 bottom-0 block translate-y-3 p-6 text-center text-cream opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
+        <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/70">
+          {style.label}
+        </span>
+        <span className="mt-2 block font-serif text-xl leading-tight sm:text-2xl">
+          {style.name}
+        </span>
+      </span>
+    </>
+  )
+
+  const shell =
+    'group relative block aspect-[3/5] w-full overflow-hidden rounded-2xl text-left'
+
+  if ('exampleHref' in style && style.exampleHref) {
+    return (
+      <Link to={style.exampleHref} className={shell} aria-label={style.name}>
+        {inner}
+      </Link>
+    )
+  }
+
+  return (
+    <button type="button" onClick={onOpen} className={shell} aria-label={style.name}>
+      {inner}
+    </button>
   )
 }

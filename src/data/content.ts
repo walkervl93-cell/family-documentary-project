@@ -33,6 +33,8 @@ export const DOCUMENTARY_STYLES = [
     image: '/images/tfdp-website-image-02.jpg',
     videoKey: 'styleSubjectCentered',
     focus: '28% 40%',
+    // Ola's film: a filmed interview with no archive cut into it.
+    exampleYouTube: 'O7-raGu7hvw',
   },
   {
     id: 'subject_with_media',
@@ -42,6 +44,8 @@ export const DOCUMENTARY_STYLES = [
     image: '/images/tfdp-website-image-11.jpg',
     videoKey: 'styleWithDigitizedMedia',
     focus: '70% 40%',
+    // Rembert's film, which is the one with the archive woven through it.
+    exampleYouTube: 'iFzWdwkM3fc',
   },
   {
     id: 'audio_ken_burns',
@@ -51,15 +55,8 @@ export const DOCUMENTARY_STYLES = [
     image: '/images/tfdp-website-image-10.jpg',
     videoKey: 'styleAudioKenBurns',
     focus: '66% 45%',
-  },
-  {
-    id: 'audio_transcript',
-    label: 'Voice and transcript',
-    name: 'Audio Interview with Transcript',
-    copy: 'An audio-only interview delivered with a full written transcript.',
-    image: '/images/tfdp-website-image-12.jpg',
-    videoKey: 'styleAudioTranscript',
-    focus: '50% 50%',
+    // No finished example to show yet, so this one asks for the call.
+    exampleHref: '/#book-consult',
   },
 ] as const
 
