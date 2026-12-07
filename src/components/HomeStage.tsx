@@ -398,12 +398,30 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
       />
-      <span className="absolute inset-x-0 bottom-0 block translate-y-3 p-6 text-center text-cream opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
-        <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/70">
-          {style.label}
+      {/* A permanent wash along the bottom edge, under the one line that is
+          always on show. Without it that line would be sitting on whatever
+          the clip happened to be doing. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 to-transparent"
+      />
+
+      <span className="absolute inset-x-0 bottom-0 block p-6 text-center text-cream">
+        {/* The label and the name arrive on hover. They keep their space at
+            rest, invisible, so nothing jumps when they appear. */}
+        <span className="block translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
+          <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/70">
+            {style.label}
+          </span>
+          <span className="mt-2 block font-serif text-xl leading-tight sm:text-2xl">
+            {style.name}
+          </span>
         </span>
-        <span className="mt-2 block font-serif text-xl leading-tight sm:text-2xl">
-          {style.name}
+
+        {/* Always on show. There is no hover on a phone, and this is the only
+            thing that says a card can be opened at all. */}
+        <span className="mt-3 block text-[0.6rem] uppercase tracking-[0.25em] text-cream/60 transition-colors duration-500 group-hover:text-cream">
+          Click to View
         </span>
       </span>
     </>
