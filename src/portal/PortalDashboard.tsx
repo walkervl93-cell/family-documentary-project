@@ -240,7 +240,7 @@ export default function PortalDashboard() {
 
             {(() => {
               const preInterview = b.status === 'consult_scheduled' || b.status === 'payment_requested'
-              // The free consult itself needs a link when it's a video call.
+              // The consult itself needs a link when it's a video call.
               // Once past that stage, a Guided Session's actual paid interview
               // is always virtual (that's what makes it a Guided Session), so
               // it needs a link too — a Documentaries interview happens

@@ -62,7 +62,7 @@ export default function OurWhy() {
       </section>
 
       <section id="book-consult" className="mx-auto max-w-3xl px-6 py-20">
-        <h2 className="text-center text-3xl">Book a Free Consult</h2>
+        <h2 className="text-center text-3xl">Book a Consult</h2>
         <div className="mt-8">
           <ConsultBookingForm serviceType="documentary" />
         </div>

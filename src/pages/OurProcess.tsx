@@ -93,7 +93,7 @@ export default function OurProcess() {
       </section>
 
       <section id="book-consult" className="mx-auto max-w-3xl px-6 py-20">
-        <h2 className="text-center text-3xl">Book a Free Consult</h2>
+        <h2 className="text-center text-3xl">Book a Consult</h2>
         <p className="mt-3 text-center text-ink/70">
           A short call, phone or video. Nothing to prepare, and nothing booked at the end of it
           unless you want it to be.

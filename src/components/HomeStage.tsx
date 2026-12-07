@@ -272,7 +272,7 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
           onClick={onClose}
           className="mt-8 inline-block border-b border-cream/50 pb-1 text-[0.7rem] uppercase tracking-[0.25em] transition-colors hover:border-cream"
         >
-          Book a free consult
+          Book a consult
         </Link>
       </div>
     </div>

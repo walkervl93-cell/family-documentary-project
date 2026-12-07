@@ -186,7 +186,7 @@ export default function ConsultBookingForm({
             hour: 'numeric',
             minute: '2-digit',
           })}{' '}
-          for a free {consultType} consult, no payment due yet. If we're a good fit, we'll follow
+          for a {consultType} consult, no payment due yet. If we're a good fit, we'll follow
           up with next steps after the call.
         </p>
         {!magicLinkSent ? (
@@ -466,7 +466,7 @@ export default function ConsultBookingForm({
               })}
             </p>
             <p className="mt-3 text-ink/70">
-              This is a free consult. There's no payment due now. If you'd like to move forward
+              There's no payment due now. If you'd like to move forward
               afterward, we'll follow up with next steps.
             </p>
           </div>
@@ -476,7 +476,7 @@ export default function ConsultBookingForm({
               Back
             </button>
             <button className="btn-primary" disabled={submitting} onClick={handleSubmit}>
-              {submitting ? 'Booking…' : 'Book Free Consult'}
+              {submitting ? 'Booking…' : 'Book Consult'}
             </button>
           </div>
         </div>
