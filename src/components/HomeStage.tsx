@@ -290,7 +290,6 @@ function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) 
             id={film}
             title={`A film in the ${style.name} style`}
             placeholder="Example film"
-            square
             eager
           />
         )}

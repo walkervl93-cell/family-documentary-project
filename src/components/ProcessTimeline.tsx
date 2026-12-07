@@ -22,6 +22,11 @@ interface Step {
  *
  * Hover drives it on a pointer and tap on a touch screen, where hover either
  * does not exist or sticks until you tap elsewhere.
+ *
+ * Set in ink on the page's own ground. It used to be cream over a darkened
+ * photograph, and the glow that marked the active step went with it: a glow
+ * is light spilling off bright type on a dark field, and on cream there is
+ * nothing for it to spill onto. Size and weight carry the emphasis instead.
  */
 export default function ProcessTimeline({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState<number | null>(null)
@@ -31,7 +36,7 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
       {/* One rule for the whole list, on the column boundary. */}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-cream/25"
+        className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-ink/20"
       />
 
       {steps.map((s, i) => {
@@ -56,7 +61,7 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
               >
                 <div className="overflow-hidden">
                   <p
-                    className={`max-w-md py-4 text-right font-serif text-lg leading-relaxed text-cream/85 transition-all duration-500 ease-out motion-reduce:transition-none ${
+                    className={`max-w-md py-4 text-right font-serif text-lg leading-relaxed text-ink/75 transition-all duration-500 ease-out motion-reduce:transition-none ${
                       on ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
                     }`}
                   >
@@ -68,8 +73,8 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
               <span
                 className={`shrink-0 py-2.5 text-base tabular-nums transition-all duration-500 ${
                   on
-                    ? 'text-navy-soft drop-shadow-[0_0_14px_rgba(158,195,232,0.65)]'
-                    : 'text-cream/40'
+                    ? 'text-navy'
+                    : 'text-ink/35'
                 }`}
               >
                 {String(i + 1).padStart(2, '0')}
@@ -80,8 +85,8 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
             <h2
               className={`origin-left py-2.5 pl-6 font-serif leading-tight transition-all duration-500 ease-out motion-reduce:transition-none sm:pl-8 ${
                 on
-                  ? 'text-4xl text-cream drop-shadow-[0_0_26px_rgba(246,242,233,0.45)] sm:text-5xl'
-                  : 'text-2xl text-cream/65 sm:text-3xl'
+                  ? 'text-4xl text-ink sm:text-5xl'
+                  : 'text-2xl text-ink/55 sm:text-3xl'
               }`}
             >
               {s.step}
