@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import ConsultBookingForm from './ConsultBookingForm'
+import Reveal from './Reveal'
 import { MEDIA } from '../data/content'
 import type { BookingServiceType } from '../lib/database.types'
 
@@ -41,16 +42,23 @@ export default function ConsultCta({
 
   return (
     <section id="book-consult" className="scroll-mt-28 px-6 py-24 text-center">
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="group mx-auto block max-w-4xl font-serif text-4xl leading-tight text-ink transition-colors hover:text-navy sm:text-5xl md:text-6xl"
-      >
-        <span className="border-b-2 border-ink/20 pb-2 transition-colors group-hover:border-navy">
-          {line}
-        </span>
-      </button>
-      {sub && <p className="mx-auto mt-8 max-w-xl text-ink/65">{sub}</p>}
+      {/* Falls in from above, slowly. The line under it follows. */}
+      <Reveal from="top" duration={1500} distance={44}>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group mx-auto block max-w-4xl font-serif text-4xl leading-tight text-ink transition-colors hover:text-navy sm:text-5xl md:text-6xl"
+        >
+          <span className="border-b-2 border-ink/20 pb-2 transition-colors group-hover:border-navy">
+            {line}
+          </span>
+        </button>
+      </Reveal>
+      {sub && (
+        <Reveal from="top" duration={1500} distance={44} delay={400}>
+          <p className="mx-auto mt-8 max-w-xl text-ink/65">{sub}</p>
+        </Reveal>
+      )}
 
       {open && (
         <ConsultDialog

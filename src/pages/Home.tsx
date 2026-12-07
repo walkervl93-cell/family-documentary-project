@@ -2,6 +2,7 @@ import HomeStage from '../components/HomeStage'
 import FeatureStage from '../components/FeatureStage'
 import Gallery from '../components/Gallery'
 import ConsultCta from '../components/ConsultCta'
+import Reveal from '../components/Reveal'
 import { HOME_INTRO, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
 export default function Home() {
@@ -15,8 +16,13 @@ export default function Home() {
       {/* Out of the film and onto the page. Over the footage this was a
           wall of small type fighting a moving picture behind it. */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center">
-        <h2 className="font-serif text-3xl sm:text-4xl">A documentary that fits your family</h2>
-        <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
+        {/* Title first, paragraph a beat later, both dissolving upward. */}
+        <Reveal from="bottom">
+          <h2 className="font-serif text-3xl sm:text-4xl">A documentary that fits your family</h2>
+        </Reveal>
+        <Reveal from="bottom" delay={350}>
+          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
+        </Reveal>
       </section>
 
       {/* Edward's film, built like the hero: full screen with nothing on
