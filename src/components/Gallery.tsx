@@ -9,9 +9,13 @@ import { useEffect, useState } from 'react'
  * its share of the row through flex-grow, so the band keeps one height and
  * nothing around it moves while the share changes.
  *
- * It opens on a click and only on a click. Nothing cycles on its own and
- * nothing opens as the pointer passes over, so a panel stays open for as long
- * as it is being looked at.
+ * A panel opens as the pointer reaches it, and stays open once the pointer
+ * leaves, so the band always has one photograph showing rather than
+ * collapsing to stripes the moment you look away. Nothing cycles on its own.
+ *
+ * Keyboard focus opens one too, which is the same gesture for anyone not
+ * using a pointer, and a click still works for a touch screen that reports
+ * itself as having hover.
  */
 export default function Gallery({ images }: { images: string[] }) {
   // A photo that 404s would otherwise hold a sliver of nothing in the row.
@@ -38,6 +42,8 @@ export default function Gallery({ images }: { images: string[] }) {
             type="button"
             aria-label={`Photograph ${i + 1} of ${count}`}
             aria-pressed={i === active}
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
             onClick={() => setActive(i)}
             // 6 against 1: the open panel takes a bit over a third of a row
             // of eleven, about half a row of seven, which is the proportion
