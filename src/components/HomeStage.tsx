@@ -7,6 +7,30 @@ import { BRAND, DOCUMENTARY_STYLES, MEDIA, YOUTUBE } from '../data/content'
 type Style = (typeof DOCUMENTARY_STYLES)[number]
 
 /**
+ * The staircase.
+ *
+ * Each card climbs RISE pixels over GLIDE ms, and each starts STEP ms after
+ * the one to its left. While all three are climbing, consecutive cards sit
+ * RISE * STEP / GLIDE apart: 192 * 400 / 1600, which is 48px, about half an
+ * inch. Left leads, centre trails it by a step, right trails that, and they
+ * come level as each finishes.
+ *
+ * That only holds if the easing is close to linear, because the spacing is
+ * the difference between two points on the same curve. Hence a gentle curve
+ * with a soft landing rather than the long tail used elsewhere: a sharp
+ * ease-out would have the first card nearly home while the last had barely
+ * moved, which reads as three separate arrivals rather than one flight of
+ * steps.
+ */
+const RISE = 320
+const GLIDE = 2000
+const STEP = 300
+// Near enough to linear for the first three quarters that the steps stay
+// even, with just enough curve at the end to land softly rather than stop
+// dead. Measured: the gaps hold within a few pixels of 48 through the climb.
+const CLIMB = 'cubic-bezier(0.28, 0.3, 0.45, 1)'
+
+/**
  * The top of the home page: one film, playing once, behind two screens.
  *
  * The video is a sticky element pinned for the height of the stage, and the
@@ -30,6 +54,13 @@ export default function HomeStage() {
   const [open, setOpen] = useState<Style | null>(null)
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
+  // Inline styles beat a motion-reduce class, so the preference is read here
+  // and the whole animation is dropped rather than overridden.
+  const [still] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  )
 
   // One observer for the whole row, not one per card, so the cards always
   // arrive in order however fast the page is scrolled past them.
@@ -166,16 +197,20 @@ export default function HomeStage() {
               {DOCUMENTARY_STYLES.map((style, i) => (
                 <li
                   key={style.id}
-                  style={{
-                    transitionDelay: `${i * 380}ms`,
-                    transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                  // Mostly a fade. The rise is 40px, not 112: enough to give
-                  // the fade a direction, little enough that what you notice
-                  // is the card appearing rather than travelling.
-                  className={`transition-all duration-[2400ms] motion-reduce:transition-none ${
-                    shown ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-                  }`}
+                  style={
+                    still
+                      ? undefined
+                      : {
+                          translate: shown ? '0 0' : `0 ${RISE}px`,
+                          opacity: shown ? 1 : 0,
+                          // Two clocks. The climb is slow so the staircase can
+                          // be seen; the fade is quick so there is something
+                          // to see while it climbs rather than three ghosts.
+                          transition:
+                            `translate ${GLIDE}ms ${CLIMB} ${i * STEP}ms,` +
+                            ` opacity 900ms ease-out ${i * STEP}ms`,
+                        }
+                  }
                 >
                   <StyleCard style={style} onOpen={() => setOpen(style)} />
                 </li>
