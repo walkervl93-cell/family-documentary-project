@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAdminGuard } from '../admin/useAdminGuard'
 import PortalLogin from '../portal/PortalLogin'
+import ConsultRequestsTab from '../admin/ConsultRequestsTab'
 import InquiriesTab from '../admin/InquiriesTab'
 import PickupRequestsTab from '../admin/PickupRequestsTab'
 import InterviewBookingsTab from '../admin/InterviewBookingsTab'
@@ -8,6 +9,7 @@ import NewsletterTab from '../admin/NewsletterTab'
 import { supabase } from '../lib/supabase'
 
 const TABS = [
+  { id: 'requests', label: 'Consult Requests' },
   { id: 'interviews', label: 'Interview Bookings (Consults)' },
   { id: 'pickups', label: 'Digitizing Pickup Requests' },
   { id: 'inquiries', label: 'General Contact Messages' },
@@ -16,7 +18,8 @@ const TABS = [
 
 export default function Admin() {
   const { session, checking, isAdmin } = useAdminGuard()
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('interviews')
+  // Consult requests first: it is the only list that needs answering.
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('requests')
 
   if (checking) return <p className="px-6 py-24 text-center text-ink/60">Loading…</p>
   if (!session) return <PortalLogin />
@@ -52,6 +55,7 @@ export default function Admin() {
         ))}
       </div>
 
+      {tab === 'requests' && <ConsultRequestsTab />}
       {tab === 'interviews' && <InterviewBookingsTab />}
       {tab === 'pickups' && <PickupRequestsTab />}
       {tab === 'inquiries' && <InquiriesTab />}

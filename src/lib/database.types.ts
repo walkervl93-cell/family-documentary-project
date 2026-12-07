@@ -97,6 +97,31 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['community_event_leads']['Insert']>
         Relationships: []
       }
+      consult_requests: {
+        Row: {
+          id: string
+          created_at: string
+          service_type: string
+          consult_type: string
+          full_name: string
+          email: string
+          phone: string | null
+          location: string | null
+          availability: string[]
+          availability_notes: string | null
+          notes: string | null
+          status: string
+          source: string | null
+          notified_at: string | null
+        }
+        Insert: Omit<Database['public']['Tables']['consult_requests']['Row'], 'id' | 'created_at' | 'notified_at'> & {
+          id?: string
+          created_at?: string
+          notified_at?: string | null
+        }
+        Update: Partial<Database['public']['Tables']['consult_requests']['Insert']>
+        Relationships: []
+      }
       inquiries: {
         Row: {
           id: string
@@ -309,6 +334,21 @@ export interface Database {
           p_source: string | null
         }
         Returns: void
+      }
+      submit_consult_request: {
+        Args: {
+          p_full_name: string
+          p_email: string
+          p_service_type: string
+          p_consult_type: 'video' | 'phone'
+          p_phone: string | null
+          p_location: string | null
+          p_availability: string[]
+          p_availability_notes: string | null
+          p_notes: string | null
+          p_source: string | null
+        }
+        Returns: string
       }
       submit_community_event_lead: {
         Args: {
