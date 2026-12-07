@@ -19,12 +19,20 @@ from the caller, so none can be used to send mail from your address.
 
 ## Once, on your Mac
 
+These are terminal commands, not SQL. They go in Terminal, in the same window
+you use for git — not in the Supabase SQL editor.
+
+Install with npm, not Homebrew: there is no brew on this machine.
+
 ```bash
-brew install supabase/tap/supabase   # or: npm i -g supabase
-supabase login                       # opens the browser
+npm i -g supabase
+supabase login                       # opens the browser to authorise
 cd ~/family-documentary-project
 supabase link --project-ref <your-project-ref>
 ```
+
+If the install is refused over permissions, `npx supabase <command>` works for
+all of these without installing anything.
 
 The project ref is in your Supabase dashboard URL:
 `supabase.com/dashboard/project/<this-bit>`.
@@ -35,11 +43,11 @@ The functions read these from Supabase, never from the repo. `SMTP_PASS` is
 your Titan mailbox password, so it goes here and nowhere else — not in `.env`,
 not in a commit.
 
+On one line, so a paste cannot break across the backslashes. The single
+quotes protect any punctuation in the password.
+
 ```bash
-supabase secrets set \
-  SMTP_USER=info@familydocumentaryproject.com \
-  SMTP_PASS='<the Titan password>' \
-  STUDIO_EMAIL=info@familydocumentaryproject.com
+supabase secrets set SMTP_USER=info@familydocumentaryproject.com SMTP_PASS='<the Titan password>' STUDIO_EMAIL=info@familydocumentaryproject.com
 ```
 
 `SMTP_HOST` and `SMTP_PORT` default to `smtp.titan.email` and `465`, so set
