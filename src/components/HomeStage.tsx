@@ -200,7 +200,10 @@ export default function HomeStage() {
  */
 function StyleDialog({ style, onClose }: { style: Style; onClose: () => void }) {
   const film = 'exampleYouTube' in style ? style.exampleYouTube : ''
-  const localFilm = 'exampleVideo' in style ? style.exampleVideo : ''
+  // Read off the union rather than narrowed out of it: no style carries
+  // exampleVideo today, so `'exampleVideo' in style` narrows to nothing and
+  // the value types as {}. This keeps working when one does.
+  const localFilm = (style as { exampleVideo?: string }).exampleVideo ?? ''
 
   // Esc closes, and the page behind must not scroll while this is open.
   useEffect(() => {
