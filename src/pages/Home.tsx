@@ -23,7 +23,8 @@ export default function Home() {
           it, then still running underneath while the words scroll over. */}
       <FeatureStage youtubeId={YOUTUBE.homeFeature} paragraphs={[HOME_INTRO]} />
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
+      {/* Edge to edge: the band is the full width of the window. */}
+      <section className="py-16">
         <Gallery images={MEDIA.homeGallery} />
       </section>
 

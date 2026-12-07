@@ -1,44 +1,77 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 /**
- * A single row of photos that scrolls on its own, forever, and pauses when the
- * pointer is over it.
+ * The photographs as one full-width band: panels edge to edge, one of them
+ * open and the rest held as narrow slivers.
  *
- * The images are rendered twice. The track animates from 0 to -50% of its own
- * width, which is exactly one full copy, so the moment it snaps back the frame
- * on screen is identical and the seam can't be seen. That's also why the
- * duration scales with the number of photos: a fixed duration would make a
- * fourteen-photo strip race past while a seven-photo one crawled.
+ * It replaces a marquee that slid the whole strip past at a constant speed.
+ * A marquee says inventory; this says look at this one. The open panel takes
+ * its share of the row through flex-grow, so the band keeps one height and
+ * nothing around it moves while the share changes.
+ *
+ * It opens on a click and only on a click. Nothing cycles on its own and
+ * nothing opens as the pointer passes over, so a panel stays open for as long
+ * as it is being looked at.
  */
 export default function Gallery({ images }: { images: string[] }) {
-  // A photo that 404s would otherwise leave a broken-image icon riding round
-  // the loop. Drop it from both copies instead, so the strip just closes up.
+  // A photo that 404s would otherwise hold a sliver of nothing in the row.
   const [broken, setBroken] = useState<Record<string, true>>({})
   const shown = images.filter((src) => !broken[src])
 
-  if (shown.length === 0) return null
+  const [active, setActive] = useState(0)
+  const count = shown.length
 
-  const seconds = shown.length * 6
+  // A photograph dropping out can leave the active index past the end.
+  useEffect(() => {
+    if (active >= count && count > 0) setActive(0)
+  }, [active, count])
+
+  if (count === 0) return null
 
   return (
-    <div className="gallery-strip overflow-hidden">
-      <div className="gallery-track flex gap-3" style={{ animationDuration: `${seconds}s` }}>
-        {[...shown, ...shown].map((src, i) => (
+    <>
+      {/* Wide screens: the band. */}
+      <div className="hidden h-[70vh] max-h-[760px] min-h-[380px] w-full sm:flex">
+        {shown.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            aria-label={`Photograph ${i + 1} of ${count}`}
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+            // 6 against 1: the open panel takes a bit over a third of a row
+            // of eleven, about half a row of seven, which is the proportion
+            // that leaves the slivers wide enough to read as pictures.
+            style={{ flexGrow: i === active ? 6 : 1 }}
+            className="group relative h-full basis-0 overflow-hidden transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
+          >
+            <img
+              src={src}
+              alt=""
+              loading={i < 4 ? 'eager' : 'lazy'}
+              onError={() => setBroken((prev) => ({ ...prev, [src]: true }))}
+              className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 ${
+                i === active ? 'brightness-100' : 'brightness-[0.72] group-hover:brightness-90'
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Phones: no hover to open anything, and a sliver would be a stripe.
+          One photograph at a time, swiped. */}
+      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 sm:hidden">
+        {shown.map((src) => (
           <img
-            // The second pass reuses the same sources, so the index has to be
-            // part of the key.
-            key={`${src}-${i}`}
+            key={src}
             src={src}
             alt=""
-            // The first copy has to be eager: it's what's on screen at the
-            // start, and a lazy image inside a moving track can be skipped
-            // over before the browser gets round to fetching it.
-            loading={i < shown.length ? 'eager' : 'lazy'}
+            loading="lazy"
             onError={() => setBroken((prev) => ({ ...prev, [src]: true }))}
-            className="aspect-[4/3] w-64 flex-none rounded-lg object-cover sm:w-80"
+            className="h-[60vh] w-[82%] flex-none snap-center object-cover"
           />
         ))}
       </div>
-    </div>
+    </>
   )
 }

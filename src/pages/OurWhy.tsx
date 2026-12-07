@@ -57,7 +57,7 @@ export default function OurWhy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
+      <section className="py-16">
         <Gallery images={MEDIA.documentariesGallery} />
       </section>
 
