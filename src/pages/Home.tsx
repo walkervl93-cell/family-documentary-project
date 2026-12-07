@@ -29,15 +29,16 @@ export default function Home() {
           it, then still running underneath while the words scroll over. */}
       <FeatureStage youtubeId={YOUTUBE.homeFeature} paragraphs={[HOME_INTRO]} />
 
-      {/* Edge to edge: the band is the full width of the window. */}
-      <section className="py-16">
-        <Gallery images={MEDIA.homeGallery} />
-      </section>
 
       <ConsultCta
         line="Click here to book a consult"
         sub="Tell us when you are free and we will be in touch."
       />
+
+      {/* Edge to edge: the band is the full width of the window. */}
+      <section className="py-16">
+        <Gallery images={MEDIA.homeGallery} />
+      </section>
     </>
   )
 }

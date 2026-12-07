@@ -1,3 +1,4 @@
+import Gallery from '../components/Gallery'
 import ProcessTimeline from '../components/ProcessTimeline'
 import SlideshowBackground from '../components/SlideshowBackground'
 import Reveal from '../components/Reveal'
@@ -85,6 +86,10 @@ export default function OurProcess() {
         line="Click here to book a consult"
         sub="A short call, phone or video. Nothing to prepare, and nothing booked at the end of it unless you want it to be."
       />
+
+      <section className="py-16">
+        <Gallery images={MEDIA.processGallery} />
+      </section>
     </>
   )
 }

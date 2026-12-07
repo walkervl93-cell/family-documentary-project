@@ -283,27 +283,31 @@ export const MEDIA = {
   // Beside What to Expect: a scanned class photograph, dated on the board in
   // the frame, so the column shows what comes out of a family's boxes.
   expectImage: '/images/tfdp-website-image-25.jpg',
+  // Six, six and five across the three pages. Dealt rather than sliced, so
+  // each band holds a mix of scanned prints and photographs we took instead
+  // of a run of one kind.
   homeGallery: [
     '/images/fam-memories-brochure-3.jpg',
-    '/images/fam-memories-brochure-4.jpg',
-    '/images/fam-memories-brochure-6.jpg',
-    '/images/tfdp-louise.jpg',
-    '/images/tfdp-pop-1.jpg',
-    '/images/tfdp-pop.jpg',
     '/images/tfdp-website-image-01.jpg',
-    '/images/tfdp-website-image-02.jpg',
-    '/images/tfdp-website-image-03.jpg',
+    '/images/tfdp-pop-1.jpg',
     '/images/tfdp-website-image-04.jpg',
-    '/images/tfdp-website-image-05.jpg',
+    '/images/tfdp-website-image-07.jpg',
+    '/images/tfdp-website-image-11.jpg',
   ],
   documentariesGallery: [
-    '/images/tfdp-website-image-06.jpg',
-    '/images/tfdp-website-image-07.jpg',
+    '/images/fam-memories-brochure-4.jpg',
+    '/images/tfdp-website-image-02.jpg',
+    '/images/tfdp-pop.jpg',
+    '/images/tfdp-website-image-05.jpg',
     '/images/tfdp-website-image-08.jpg',
-    '/images/tfdp-website-image-09.jpg',
-    '/images/tfdp-website-image-10.jpg',
-    '/images/tfdp-website-image-11.jpg',
     '/images/tfdp-website-image-12.jpg',
+  ],
+  processGallery: [
+    '/images/fam-memories-brochure-6.jpg',
+    '/images/tfdp-website-image-03.jpg',
+    '/images/tfdp-louise.jpg',
+    '/images/tfdp-website-image-06.jpg',
+    '/images/tfdp-website-image-10.jpg',
   ],
   digitizingGallery: [
     '/images/tfdp-website-image-13.jpg',

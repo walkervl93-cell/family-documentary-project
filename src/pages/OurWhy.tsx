@@ -57,11 +57,12 @@ export default function OurWhy() {
         </div>
       </section>
 
+
+      <ConsultCta line="Click here to book a consult" />
+
       <section className="py-16">
         <Gallery images={MEDIA.documentariesGallery} />
       </section>
-
-      <ConsultCta line="Click here to book a consult" />
     </>
   )
 }
