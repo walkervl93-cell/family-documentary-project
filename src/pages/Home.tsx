@@ -1,6 +1,6 @@
 import HomeStage from '../components/HomeStage'
+import FeatureStage from '../components/FeatureStage'
 import Gallery from '../components/Gallery'
-import YouTubeEmbed from '../components/YouTubeEmbed'
 import ConsultCta from '../components/ConsultCta'
 import { HOME_INTRO, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
@@ -19,18 +19,9 @@ export default function Home() {
         <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
       </section>
 
-      <section className="media-wide">
-        <YouTubeEmbed
-          id={YOUTUBE.homeFeature}
-          title="A Family Documentary Project film"
-          placeholder="Feature video"
-          square
-        />
-      </section>
-
-      <section className="mx-auto max-w-3xl px-6 pb-20 pt-14">
-        <p className="text-center font-serif text-lg leading-relaxed sm:text-xl">{HOME_INTRO}</p>
-      </section>
+      {/* Edward's film, built like the hero: full screen with nothing on
+          it, then still running underneath while the words scroll over. */}
+      <FeatureStage youtubeId={YOUTUBE.homeFeature} paragraphs={[HOME_INTRO]} />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <Gallery images={MEDIA.homeGallery} />
