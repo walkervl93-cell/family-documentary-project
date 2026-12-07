@@ -122,7 +122,7 @@ export default function ConsultBookingForm({
         <h3 className="font-serif text-2xl">Thank you</h3>
         <p className="mx-auto mt-3 max-w-md text-ink/70">
           We have your note, and we will be in touch within a day or two with a few times that
-          fit. Nothing is booked yet, and there is nothing to pay.
+          fit. Nothing is booked yet.
         </p>
         <p className="mt-4 text-sm text-ink/55">
           If you would rather just talk now, call {BRAND.phone}.
@@ -266,8 +266,7 @@ export default function ConsultBookingForm({
           {submitting ? 'Sending…' : 'Request a Consult'}
         </button>
         <p className="mt-3 text-sm text-ink/55">
-          Nothing is booked by sending this, and there is nothing to pay. We will write back
-          with a few times that fit.
+          Nothing is booked by sending this. We will write back with a few times that fit.
         </p>
       </div>
     </form>

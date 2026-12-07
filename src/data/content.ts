@@ -102,7 +102,7 @@ export const AUDIO_INTRO = `We all know what it is like to wish we could hear th
 export const AUDIO_PROCESS = [
   {
     step: 'Book a Consult',
-    copy: "Schedule a phone or video consult, no payment required. We'll talk through your family's story and figure out if it's a good fit.",
+    copy: "Schedule a phone or video consult. We'll talk through your family's story and figure out if it's a good fit.",
   },
   {
     step: 'We Sit Down Together',
