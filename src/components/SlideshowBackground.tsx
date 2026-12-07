@@ -11,9 +11,17 @@ import { useEffect, useState } from 'react'
 export default function SlideshowBackground({
   images,
   intervalMs = 5000,
+  focus = '50% 22%',
 }: {
   images: string[]
   intervalMs?: number
+  /**
+   * Where the crop is taken from. Biased well above the middle by default:
+   * a full-screen band is far wider than it is tall against most of these
+   * scans, so the crop has to lose something, and in a family photograph the
+   * faces are near the top while the bottom is laps, tables and floor.
+   */
+  focus?: string
 }) {
   const [index, setIndex] = useState(0)
 
@@ -30,6 +38,7 @@ export default function SlideshowBackground({
           key={src}
           src={src}
           alt=""
+          style={{ objectPosition: focus }}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${
             i === index ? 'opacity-100' : 'opacity-0'
           }`}
