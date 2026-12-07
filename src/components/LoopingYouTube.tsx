@@ -65,11 +65,14 @@ function dropCaptions(player: any) {
 export default function LoopingYouTube({
   id,
   controlRef,
+  onReady,
   zoom = 1.18,
 }: {
   id: string
   /** Filled with the player once it is ready, for a sound toggle outside. */
   controlRef?: { current: any }
+  /** Called with the player once it is ready. */
+  onReady?: (player: any) => void
   /**
    * How far past the frame to oversize the player, purely to push YouTube's
    * chrome out of sight. Every bit above 1 is also crop, so keep it as near
@@ -108,6 +111,7 @@ export default function LoopingYouTube({
             e.target.playVideo()
             dropCaptions(e.target)
             if (controlRef) controlRef.current = e.target
+            onReady?.(e.target)
           },
           onStateChange: (e: any) => {
             // 0 is ENDED. Restarting here is what replaces loop=1.
@@ -126,8 +130,8 @@ export default function LoopingYouTube({
       playerRef.current = null
       if (controlRef) controlRef.current = null
     }
-    // controlRef is a box, not a value: re-running on it would tear the
-    // player down and rebuild it on every render.
+    // controlRef and onReady are deliberately left out: re-running on them
+    // would tear the player down and rebuild it on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 

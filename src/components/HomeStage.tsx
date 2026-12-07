@@ -48,6 +48,9 @@ const CLIMB = 'cubic-bezier(0.28, 0.3, 0.45, 1)'
 export default function HomeStage() {
   const [veil, setVeil] = useState(0.3)
   const [titleFade, setTitleFade] = useState(1)
+  const playerRef = useRef<any>(null)
+  // What the film's sound ought to be right now, by scroll position alone.
+  const wantSound = useRef(true)
   const [open, setOpen] = useState<Style | null>(null)
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
@@ -95,6 +98,15 @@ export default function HomeStage() {
         // The hero line fades out over the first half-screen, well before
         // the film itself has finished darkening.
         setTitleFade(1 - Math.min(Math.max(y / (vh * 0.55), 0), 1))
+
+        // Sound belongs to the stage. Past the second screen the film is
+        // behind you and anything still talking is a nuisance, so it goes
+        // quiet; coming back up brings it round again.
+        const shouldSound = y < vh * 1.9
+        if (shouldSound !== wantSound.current) {
+          wantSound.current = shouldSound
+          applySound()
+        }
       })
     }
     onScroll()
@@ -105,17 +117,53 @@ export default function HomeStage() {
     }
   }, [])
 
+  /**
+   * Start the film with sound if the browser will have it.
+   *
+   * It will usually not. Chrome, Safari and Firefox all refuse to autoplay
+   * audio until the visitor has interacted with the page, and an unmuted
+   * autoplay simply does not start. So it begins muted, which always works,
+   * and asks for sound immediately after. Where that is refused the first
+   * click, tap or key anywhere on the page unmutes it instead, which is the
+   * gesture the browsers are waiting for.
+   */
+  function startSound(player: any) {
+    applySound()
+
+    const give = () => {
+      if (wantSound.current) applySound()
+      window.removeEventListener('pointerdown', give)
+      window.removeEventListener('keydown', give)
+      window.removeEventListener('touchstart', give)
+    }
+    window.addEventListener('pointerdown', give)
+    window.addEventListener('keydown', give)
+    window.addEventListener('touchstart', give)
+    void player
+  }
+
+  function applySound() {
+    const yt = playerRef.current
+    if (!yt) return
+    try {
+      if (wantSound.current) {
+        yt.unMute()
+        yt.setVolume(100)
+      } else {
+        yt.mute()
+      }
+    } catch {
+      // Player torn down mid-scroll. Nothing to set.
+    }
+  }
+
   return (
     <div className="relative bg-ink">
       {/* The pinned film. aria-hidden because it carries no information that
           is not also in the text over it. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Rembert's film, silent and looping. */}
-        {/* No sound control here. Rembert's film is the wallpaper the page
-            opens on, and the one place a visitor is offered sound is
-            Edward's, further down, which is the better interview to hear.
-            This card also opens the same film with its own player. */}
-        <LoopingYouTube id={YOUTUBE.homeHero} />
+        <LoopingYouTube id={YOUTUBE.homeHero} controlRef={playerRef} onReady={startSound} />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink"

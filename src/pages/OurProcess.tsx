@@ -44,16 +44,10 @@ export default function OurProcess() {
           two scanned backdrops on one page was one too many. */}
       <section className="flex min-h-screen items-center py-28">
         <div className="media-wide">
-          {/* The drawing belongs with the steps rather than with the title:
-              this is the part of the page about how the work is done. Not
-              inverted here — it is back on cream, drawn in its own ink. */}
-          {MEDIA.processSetupImage ? (
-            <img
-              src={MEDIA.processSetupImage}
-              alt="A documentary set-up in a living room: a lantern softbox, a panel light, three cameras on tripods and two armchairs"
-              className="mx-auto mb-10 w-56 sm:w-64"
-            />
-          ) : null}
+          {/* The set-up drawing used to sit here. It is still in the
+              project — public/images/process-setup.svg, and MEDIA
+              .processSetupImage still points at it — so putting it back is
+              one <img> again. */}
           <h2 className="mb-14 text-center font-serif text-3xl sm:text-4xl">How we Work</h2>
           <ProcessTimeline steps={DOCUMENTARY_PROCESS} />
         </div>

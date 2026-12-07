@@ -99,7 +99,7 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
               </div>
 
               <span
-                className={`shrink-0 py-2.5 text-base tabular-nums transition-all duration-500 ${
+                className={`shrink-0 py-8 text-base tabular-nums transition-all duration-500 ${
                   on
                     ? 'text-navy'
                     : 'text-ink/35'
