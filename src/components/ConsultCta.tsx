@@ -112,7 +112,7 @@ function ConsultDialog({
       <div className="relative min-h-full px-4 py-10 sm:px-6" onClick={onClose}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="mx-auto w-full max-w-2xl rounded-3xl bg-cream p-7 text-left shadow-2xl shadow-black/50 sm:p-10"
+          className="mx-auto w-full max-w-2xl bg-cream p-7 text-left shadow-2xl shadow-black/50 sm:p-10"
         >
           <div className="mb-6 flex items-start justify-between gap-6">
             <div>

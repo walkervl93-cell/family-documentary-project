@@ -118,7 +118,7 @@ export default function ConsultBookingForm({
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-navy/25 bg-navy/5 p-8 text-center">
+      <div className="border border-navy/25 bg-navy/5 p-8 text-center">
         <h3 className="font-serif text-2xl">Thank you</h3>
         <p className="mx-auto mt-3 max-w-md text-ink/70">
           We have your note, and we will be in touch within a day or two with a few times that
