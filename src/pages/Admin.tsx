@@ -46,7 +46,7 @@ export default function Admin() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`rounded-full border px-4 py-2 text-sm ${
+            className={`rounded-none border px-4 py-2 text-sm ${
               tab === t.id ? 'border-navy bg-navy text-cream' : 'border-ink/20 text-ink/70'
             }`}
           >

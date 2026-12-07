@@ -91,7 +91,7 @@ export default function NewsletterSignup() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="shrink-0 rounded-full bg-navy px-6 py-2.5 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:opacity-50"
+                className="shrink-0 rounded-none bg-navy px-6 py-2.5 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:opacity-50"
               >
                 {submitting ? 'Signing up…' : 'Subscribe'}
               </button>

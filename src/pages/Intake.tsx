@@ -232,7 +232,7 @@ export default function Intake() {
           <button
             type="button"
             onClick={() => setFamily((prev) => [...prev, { ...emptyContact }])}
-            className="mt-6 w-full rounded-full border border-ink/25 px-6 py-4 text-lg font-medium text-ink hover:border-ink sm:w-auto"
+            className="mt-6 w-full rounded-none border border-ink/25 px-6 py-4 text-lg font-medium text-ink hover:border-ink sm:w-auto"
           >
             + Add another family member
           </button>
@@ -247,7 +247,7 @@ export default function Intake() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-full bg-navy px-8 py-5 text-xl font-medium text-cream transition-colors hover:bg-ink disabled:opacity-50"
+          className="w-full rounded-none bg-navy px-8 py-5 text-xl font-medium text-cream transition-colors hover:bg-ink disabled:opacity-50"
         >
           {submitting ? 'Sending…' : 'Sign Me Up'}
         </button>

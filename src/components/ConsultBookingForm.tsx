@@ -144,7 +144,7 @@ export default function ConsultBookingForm({
               type="button"
               onClick={() => setConsultType(t)}
               aria-pressed={consultType === t}
-              className={`rounded-full px-5 py-2 text-sm transition-colors ${
+              className={`rounded-none px-5 py-2 text-sm transition-colors ${
                 consultType === t
                   ? 'bg-navy text-cream'
                   : 'border border-ink/20 text-ink hover:border-ink'
@@ -212,7 +212,7 @@ export default function ConsultBookingForm({
                 type="button"
                 onClick={() => toggle(w.id)}
                 aria-pressed={on}
-                className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                className={`border px-4 py-3 text-left text-sm transition-colors ${
                   on
                     ? 'border-navy bg-navy/10 text-ink'
                     : 'border-ink/15 text-ink/70 hover:border-ink/40'

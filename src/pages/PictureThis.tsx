@@ -126,7 +126,7 @@ export default function PictureThis() {
     'w-full rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm text-cream placeholder:text-cream/50 focus:border-cream focus:outline-none focus:ring-2 focus:ring-cream/30'
 
   function pillClass(active: boolean) {
-    return `rounded-full border px-3.5 py-2 text-sm transition-colors ${
+    return `rounded-none border px-3.5 py-2 text-sm transition-colors ${
       active
         ? 'border-navy bg-navy text-cream'
         : 'border-white/30 text-cream/90 hover:border-cream'
@@ -288,7 +288,7 @@ export default function PictureThis() {
               <button
                 type="submit"
                 disabled={submitting || !complete}
-                className="mt-1 w-full rounded-full bg-navy px-8 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-1 w-full rounded-none bg-navy px-8 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {submitting ? 'Sending…' : 'Count Me In'}
               </button>

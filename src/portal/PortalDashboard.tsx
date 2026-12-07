@@ -21,7 +21,7 @@ function StatusTracker({ status }: { status: string }) {
       {BOOKING_STATUSES.map((s, i) => (
         <li
           key={s}
-          className={`rounded-full border px-3 py-1 text-xs uppercase tracking-wide ${
+          className={`rounded-none border px-3 py-1 text-xs uppercase tracking-wide ${
             i <= currentIndex ? 'border-navy bg-navy text-cream' : 'border-ink/15 text-ink/40'
           }`}
         >

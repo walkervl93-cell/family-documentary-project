@@ -94,7 +94,7 @@ export default function Nav() {
               things a visitor is most likely to want. */}
           <Link
             to="/#book-consult"
-            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
+            className={`whitespace-nowrap rounded-none px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
               clear
                 ? 'border border-cream/50 text-cream hover:border-cream'
                 : 'bg-navy text-cream hover:bg-ink'
@@ -104,7 +104,7 @@ export default function Nav() {
           </Link>
           <a
             href={BRAND.phoneHref}
-            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
+            className={`whitespace-nowrap rounded-none px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-wide sm:px-4 sm:py-2 sm:text-xs ${
               clear
                 ? 'border border-cream/50 text-cream hover:border-cream'
                 : 'bg-ink text-cream hover:bg-navy'
@@ -117,7 +117,7 @@ export default function Nav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className={`-mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-full md:hidden ${
+            className={`-mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-none md:hidden ${
               clear ? 'text-cream hover:bg-cream/10' : 'text-ink hover:bg-ink/5'
             }`}
           >

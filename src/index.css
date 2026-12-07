@@ -46,10 +46,10 @@ h1, h2, h3, h4, .font-serif {
     @apply mx-auto w-full max-w-[1700px] px-3 sm:px-6;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-navy px-6 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-ink disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-none bg-navy px-6 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-ink disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-ink/20 px-6 py-3 text-sm font-medium uppercase tracking-wide text-ink transition-colors hover:border-ink;
+    @apply inline-flex items-center justify-center rounded-none border border-ink/20 px-6 py-3 text-sm font-medium uppercase tracking-wide text-ink transition-colors hover:border-ink;
   }
 }
 

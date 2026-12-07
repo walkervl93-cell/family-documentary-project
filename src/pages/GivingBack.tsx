@@ -212,7 +212,7 @@ export default function GivingBack() {
                 <button
                   type="submit"
                   disabled={submitting || !complete}
-                  className="mt-1 w-full rounded-full bg-navy px-8 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-1 w-full rounded-none bg-navy px-8 py-3 text-sm font-medium uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {submitting ? 'Sending…' : 'Request a Pop-Up'}
                 </button>

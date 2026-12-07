@@ -1,6 +1,6 @@
 import YouTubeEmbed from '../components/YouTubeEmbed'
 import Gallery from '../components/Gallery'
-import ConsultBookingForm from '../components/ConsultBookingForm'
+import ConsultCta from '../components/ConsultCta'
 import { MEDIA, YOUTUBE, OUR_WHY_TITLE, OUR_WHY_BEFORE, OUR_WHY_AFTER } from '../data/content'
 
 export default function OurWhy() {
@@ -61,12 +61,7 @@ export default function OurWhy() {
         <Gallery images={MEDIA.documentariesGallery} />
       </section>
 
-      <section id="book-consult" className="mx-auto max-w-3xl px-6 py-20">
-        <h2 className="text-center text-3xl">Book a Consult</h2>
-        <div className="mt-8">
-          <ConsultBookingForm serviceType="documentary" />
-        </div>
-      </section>
+      <ConsultCta line="Click here to book a consult" />
     </>
   )
 }

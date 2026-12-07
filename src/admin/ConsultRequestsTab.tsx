@@ -102,7 +102,7 @@ export default function ConsultRequestsTab() {
             {r.availability.map((w) => (
               <span
                 key={w}
-                className="rounded-full bg-navy/10 px-3 py-1 text-xs tracking-wide text-ink/80"
+                className="rounded-none bg-navy/10 px-3 py-1 text-xs tracking-wide text-ink/80"
               >
                 {WINDOW_LABELS[w] ?? w}
               </span>
@@ -124,7 +124,7 @@ export default function ConsultRequestsTab() {
                 type="button"
                 disabled={saving === r.id}
                 onClick={() => setStatus(r.id, s)}
-                className={`rounded-full px-3 py-1 text-xs uppercase tracking-wide transition-colors disabled:opacity-50 ${
+                className={`rounded-none px-3 py-1 text-xs uppercase tracking-wide transition-colors disabled:opacity-50 ${
                   r.status === s
                     ? 'bg-navy text-cream'
                     : 'border border-ink/20 text-ink/60 hover:border-ink'

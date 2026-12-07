@@ -1,7 +1,7 @@
 import HomeStage from '../components/HomeStage'
 import Gallery from '../components/Gallery'
 import YouTubeEmbed from '../components/YouTubeEmbed'
-import ConsultBookingForm from '../components/ConsultBookingForm'
+import ConsultCta from '../components/ConsultCta'
 import { HOME_INTRO, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
 export default function Home() {
@@ -36,16 +36,10 @@ export default function Home() {
         <Gallery images={MEDIA.homeGallery} />
       </section>
 
-      <section id="book-consult" className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <h2 className="text-center text-3xl">Let's Connect</h2>
-        <p className="mt-3 text-center text-ink/70">
-          Ready to start telling your family's story? Tell us when you are free and we will
-          be in touch.
-        </p>
-        <div className="mt-8">
-          <ConsultBookingForm serviceType="documentary" />
-        </div>
-      </section>
+      <ConsultCta
+        line="Click here to book a consult"
+        sub="Tell us when you are free and we will be in touch."
+      />
     </>
   )
 }
