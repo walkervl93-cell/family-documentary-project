@@ -356,7 +356,7 @@ function StyleClip({
         src={poster}
         alt=""
         style={{ objectPosition: focus }}
-        className="absolute inset-0 h-full w-full rounded-2xl object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
     )
   }
@@ -373,11 +373,7 @@ function StyleClip({
       preload={load ? 'auto' : 'none'}
       aria-hidden="true"
       style={{ objectPosition: focus }}
-      // The corner radius is repeated here, not just on the card. A scaled
-      // video is composited on its own layer and a parent's overflow-hidden
-      // does not always clip it, which is why some cards came out with
-      // square corners and some did not.
-      className="absolute inset-0 h-full w-full rounded-2xl object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
+      className="absolute inset-0 h-full w-full object-cover brightness-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 motion-reduce:transition-none"
     />
   )
 }
@@ -427,7 +423,7 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
   )
 
   const shell =
-    'group relative block aspect-[3/5] w-full overflow-hidden rounded-2xl text-left'
+    'group relative block aspect-[3/5] w-full overflow-hidden text-left'
 
   // A card that navigates is a link; a card that opens a film is a button.
   if ('exampleHref' in style && style.exampleHref) {
