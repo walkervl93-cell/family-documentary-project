@@ -54,7 +54,7 @@ export default function GivingBack() {
     }
 
     setSubmitting(true)
-    const { error: rpcError } = await supabase.rpc('submit_community_event_lead', {
+    const { data: leadId, error: rpcError } = await supabase.rpc('submit_community_event_lead', {
       p_full_name: fullName,
       p_community: community,
       p_phone: phone,
@@ -68,6 +68,15 @@ export default function GivingBack() {
       setError(rpcError.message)
       return
     }
+
+    // The sign-up is saved by this point, so a mail failure must not surface
+    // as a submission failure. Logged, and left for the dashboard to catch.
+    if (leadId) {
+      supabase.functions
+        .invoke('community-event-notify', { body: { leadId } })
+        .catch((err) => console.error('Pop-up request notification failed to send', err))
+    }
+
     setDone(true)
   }
 
