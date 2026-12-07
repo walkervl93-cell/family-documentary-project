@@ -1,6 +1,5 @@
 import { BRAND, CLOSING_CTA } from '../data/content'
 import logo from '../assets/logo.png'
-import NewsletterSignup from './NewsletterSignup'
 
 export default function Footer() {
   return (
@@ -8,14 +7,14 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-14">
         <p className="max-w-2xl font-serif text-xl leading-relaxed">{CLOSING_CTA}</p>
 
-        <NewsletterSignup />
-
-        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-cream/70">
+        {/* The newsletter bar used to sit between these two, and carried the
+            rule and the space that separated them. Both move here. */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-cream/15 pt-10 text-sm text-cream/70">
           <div className="flex items-center gap-3">
             {/* The logo PNG carries about 15% of its width in transparent
                 margin, so at this height its first letter lands 9px inside
                 the box. Pulled back by that much, the mark lines up with the
-                sentence and the sign-up heading above it. */}
+                sentence above it. */}
             <img src={logo} alt={BRAND.name} className="-ml-[9px] h-7 w-auto invert" />
             <span>{BRAND.tagline}</span>
           </div>

@@ -3,8 +3,13 @@ import { useLocation } from 'react-router-dom'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
 /**
- * The newsletter bar that sits in the footer of every page: a line of text, a
- * single field, and a Subscribe button beside it.
+ * The newsletter sign-up: a line of text, a single field, and a Subscribe
+ * button beside it.
+ *
+ * Not rendered anywhere at the moment. It used to sit in the footer of every
+ * page and was taken out of it; the table, the RPC and the admin list are all
+ * still there, so dropping <NewsletterSignup /> onto any dark section brings
+ * it straight back.
  *
  * A phone field is offered but never required. Most people will give an email
  * and move on, and a second required field on a one-line form costs more
