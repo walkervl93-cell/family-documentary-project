@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LoopingYouTube from './LoopingYouTube'
+import Reveal from './Reveal'
 import YouTubeEmbed from './YouTubeEmbed'
-import { BRAND, DOCUMENTARY_STYLES, MEDIA, YOUTUBE } from '../data/content'
+import { BRAND, DOCUMENTARY_STYLES, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
 
 type Style = (typeof DOCUMENTARY_STYLES)[number]
 
@@ -100,11 +101,12 @@ export default function HomeStage() {
         // the film itself has finished darkening.
         setTitleFade(1 - Math.min(Math.max(y / (vh * 0.55), 0), 1))
 
-        // The film belongs to the stage. Past the second screen it is behind
-        // you, so it stops rather than merely going quiet: a hidden player
-        // carrying on for another four screens is both a noise risk and a
-        // waste of a laptop battery. Coming back up starts it again.
-        const shouldPlay = y < vh * 1.9
+        // The film belongs to the stage, and the stage is three screens: the
+        // hero, the three ways of making one, and what we do. Past all of
+        // them it is behind you, so it stops rather than merely going quiet.
+        // A hidden player carrying on for another four screens is both a
+        // noise risk and a waste of a laptop battery.
+        const shouldPlay = y < vh * 2.9
         if (shouldPlay !== wantPlaying.current) {
           wantPlaying.current = shouldPlay
           applyState()
@@ -245,6 +247,25 @@ export default function HomeStage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Screen three: what we do, still over Rembert's film. It used to
+            sit below the stage on cream; keeping it here means the film
+            carries all the way to Edward's, and the words arrive the same
+            way his do. */}
+        <section className="flex min-h-screen items-center justify-center px-6 py-28">
+          <div className="mx-auto max-w-3xl text-cream">
+            <Reveal from="bottom">
+              <h2 className="text-center font-serif text-3xl sm:text-4xl">
+                A documentary for your family viewing
+              </h2>
+            </Reveal>
+            <Reveal from="bottom" delay={350}>
+              <p className="mx-auto mt-8 max-w-[62ch] text-left font-serif text-xl leading-relaxed text-cream/90">
+                {WHAT_WE_OFFER}
+              </p>
+            </Reveal>
           </div>
         </section>
       </div>
