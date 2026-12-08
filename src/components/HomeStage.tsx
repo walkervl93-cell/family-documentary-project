@@ -49,8 +49,9 @@ export default function HomeStage() {
   const [veil, setVeil] = useState(0.3)
   const [titleFade, setTitleFade] = useState(1)
   const playerRef = useRef<any>(null)
-  // What the film's sound ought to be right now, by scroll position alone.
-  const wantSound = useRef(true)
+  // Whether the film should be running and audible right now, by scroll
+  // position alone.
+  const wantPlaying = useRef(true)
   const [open, setOpen] = useState<Style | null>(null)
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
@@ -99,13 +100,14 @@ export default function HomeStage() {
         // the film itself has finished darkening.
         setTitleFade(1 - Math.min(Math.max(y / (vh * 0.55), 0), 1))
 
-        // Sound belongs to the stage. Past the second screen the film is
-        // behind you and anything still talking is a nuisance, so it goes
-        // quiet; coming back up brings it round again.
-        const shouldSound = y < vh * 1.9
-        if (shouldSound !== wantSound.current) {
-          wantSound.current = shouldSound
-          applySound()
+        // The film belongs to the stage. Past the second screen it is behind
+        // you, so it stops rather than merely going quiet: a hidden player
+        // carrying on for another four screens is both a noise risk and a
+        // waste of a laptop battery. Coming back up starts it again.
+        const shouldPlay = y < vh * 1.9
+        if (shouldPlay !== wantPlaying.current) {
+          wantPlaying.current = shouldPlay
+          applyState()
         }
       })
     }
@@ -128,10 +130,10 @@ export default function HomeStage() {
    * gesture the browsers are waiting for.
    */
   function startSound(player: any) {
-    applySound()
+    applyState()
 
     const give = () => {
-      if (wantSound.current) applySound()
+      if (wantPlaying.current) applyState()
       window.removeEventListener('pointerdown', give)
       window.removeEventListener('keydown', give)
       window.removeEventListener('touchstart', give)
@@ -142,15 +144,19 @@ export default function HomeStage() {
     void player
   }
 
-  function applySound() {
+  function applyState() {
     const yt = playerRef.current
     if (!yt) return
     try {
-      if (wantSound.current) {
+      if (wantPlaying.current) {
         yt.unMute()
         yt.setVolume(100)
+        yt.playVideo()
       } else {
+        // Muted as well as paused. Silence is the part that matters, and a
+        // paused player can be resumed in ways we did not ask for.
         yt.mute()
+        yt.pauseVideo()
       }
     } catch {
       // Player torn down mid-scroll. Nothing to set.

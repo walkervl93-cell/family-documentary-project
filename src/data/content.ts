@@ -243,9 +243,9 @@ export const YOUTUBE = {
   splashTeaser: 'iFzWdwkM3fc',      // Rembert, on the splash at /
   homeHero: 'iFzWdwkM3fc',          // Rembert again, top of the home page
   homeFeature: 'qogtFPn1XJo',       // Edward, further down the home page
-  ourWhyFeature: 'Cm_YIx2KyQ0',     // Clara, on Our Why
+  ourWhyFeature: 'Cm_YIx2KyQ0',     // Clara, on Purpose
   ourProcessFeature: 'O7-raGu7hvw', // Ola, on Our Process
-  fadingFraternity: 'DyNgqHNuwgg',  // The senior thesis, on Our Why
+  fadingFraternity: 'DyNgqHNuwgg',  // The senior thesis, on Purpose
 }
 
 export const MEDIA = {

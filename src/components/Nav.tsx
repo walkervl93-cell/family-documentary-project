@@ -7,7 +7,7 @@ const links = [
   // "The Documentary" is the home page, so the main offering is the first
   // thing in the nav rather than hidden behind the logo.
   { to: '/', label: 'The Documentary' },
-  { to: '/our-why', label: 'Our Why' },
+  { to: '/purpose', label: 'Purpose' },
   { to: '/our-process', label: 'Our Process' },
   // In the menu rather than off to the side as a button: it is a place to
   // go, like the rest, and the dialog opens when the hash lands.

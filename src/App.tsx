@@ -34,7 +34,7 @@ export default function App() {
 
           <Route element={<SiteLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/our-why" element={<OurWhy />} />
+            <Route path="/purpose" element={<OurWhy />} />
             <Route path="/our-process" element={<OurProcess />} />
             {/* Direct link only: absent from nav and footer, marks itself
                 noindex. */}
@@ -51,7 +51,9 @@ export default function App() {
           {/* Giving Back is retired. The URL is in the wild, so it lands on
               the home page rather than nowhere. */}
           <Route path="/giving-back" element={<Navigate to="/" replace />} />
-          <Route path="/documentaries" element={<Navigate to="/our-why" replace />} />
+          <Route path="/documentaries" element={<Navigate to="/purpose" replace />} />
+          {/* Our Why became Purpose. The old address is in the wild. */}
+          <Route path="/our-why" element={<Navigate to="/purpose" replace />} />
           <Route path="/digitizing-services" element={<Navigate to="/our-process" replace />} />
           <Route path="/audio" element={<Navigate to="/our-process" replace />} />
         </Routes>

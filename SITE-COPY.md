@@ -10,7 +10,7 @@ it. They are not part of the site.
 
 ## Running through every page
 
-**Menu:** The Documentary · Our Why · Our Process · Book a Consult
+**Menu:** The Documentary · Purpose · Our Process · Book a Consult
 **Phone in the header:** 804-432-4773
 
 **Footer closing line**
@@ -97,12 +97,12 @@ the gathering of family can be.
 
 ---
 
-# 2. Our Why
+# 2. Purpose
 
 *First person throughout, on purpose. The rest of the site is "we"; this page
 is yours and reads false in the plural.*
 
-**Eyebrow:** Our Why
+**Eyebrow:** Purpose
 **Title:** I grew up surrounded by people worth listening to
 
 I come from a very large family, which where I am from is not unusual. My

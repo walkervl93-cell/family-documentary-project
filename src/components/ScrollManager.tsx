@@ -16,7 +16,7 @@ import { useLocation } from 'react-router-dom'
 
 const TITLES: Record<string, string> = {
   '/': 'The Family Documentary Project — An ode to family',
-  '/our-why': 'Our Why — The Family Documentary Project',
+  '/purpose': 'Purpose — The Family Documentary Project',
   '/our-process': 'Our Process — The Family Documentary Project',
   '/intake': 'Your Interview — The Family Documentary Project',
   '/portal': 'Your Project — The Family Documentary Project',
