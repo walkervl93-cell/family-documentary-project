@@ -41,7 +41,7 @@ View" is always showing. Each opens a finished film.*
 | Small line above | Name | Opens |
 |---|---|---|
 | Interview | Subject-Centered Interview | Ola's film |
-| Interview + archive | Subject Centered Interview with Broll | Rembert's film |
+| Interview + archive | Subject Centered Interview with B-roll | Rembert's film |
 | Voice over media | Audio Interview with Ken Burns-Style Media Overlay | Julee's film |
 
 **On every card:** Click to View
@@ -53,7 +53,7 @@ your subject. No additional media, just their story in their own words. Expect
 a two-camera set up for one subject, and a three-camera set up for two
 subjects.
 
-*Subject Centered Interview with Broll* — A filmed interview enhanced with
+*Subject Centered Interview with B-roll* — A filmed interview enhanced with
 activities captured and old photos and videos digitized and woven throughout.
 Expect a two-camera set up for one subject, and a three-camera set up for two
 subjects.

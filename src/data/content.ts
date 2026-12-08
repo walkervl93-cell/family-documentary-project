@@ -39,7 +39,7 @@ export const DOCUMENTARY_STYLES = [
   {
     id: 'subject_with_media',
     label: 'Interview + archive',
-    name: 'Subject Centered Interview with Broll',
+    name: 'Subject Centered Interview with B-roll',
     copy: 'A filmed interview enhanced with activities captured and old photos and videos digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.',
     image: '/images/tfdp-website-image-11.jpg',
     videoKey: 'styleWithDigitizedMedia',
