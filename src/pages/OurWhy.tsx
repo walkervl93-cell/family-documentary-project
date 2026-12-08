@@ -7,7 +7,7 @@ export default function OurWhy() {
   return (
     <>
       <section className="mx-auto max-w-3xl px-6 py-28 text-center">
-        <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy">Our Why</p>
+        <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy">Purpose</p>
         <h1 className="text-center text-4xl leading-tight sm:text-5xl">{OUR_WHY_TITLE}</h1>
         <div className="mt-8 grid gap-6 text-left">
           {OUR_WHY_BEFORE.map((para) => (
@@ -58,7 +58,7 @@ export default function OurWhy() {
       </section>
 
 
-      <ConsultCta />
+      <ConsultCta sub="Tell us when you are free and we will reach out." />
 
       <section className="pt-28">
         <Gallery images={MEDIA.documentariesGallery} />

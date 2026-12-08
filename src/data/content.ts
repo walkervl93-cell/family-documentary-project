@@ -18,7 +18,7 @@ export const CLOSING_CTA = `Please don't hesitate to reach out with any question
 
 export const HOME_INTRO = `Generational storytelling is the closest thing we have to immortality. Being surrounded by family gives us the strength to move across the timeline of life with confidence. As the conduit for this practice, we are committed to creating an experience that honors your story and reminds us all of just how powerful the gathering of family can be.`
 
-export const WHAT_WE_OFFER = `We come to you, sit down and go through your old photos and old media, then interview you as you take us through the vaults of your memory to piece together a documentary that tells the story of your life. For over a decade we've dug up thousands of memories, creating a visual archive to be enjoyed and preserved for generations to come. The experience we facilitate will leave you not only with a tangible product, but more memories of togetherness to hold onto.`
+export const WHAT_WE_OFFER = `We come to you, sit down and go through your old photos and old media, then interview you as you take us through the vaults of your memory to piece together a documentary that tells the story of your life's adventures. For over a decade we've dug up thousands of memories, creating a visual archive to be enjoyed and preserved for generations to come. The experience we facilitate will leave you not only with a tangible product, but more memories of togetherness to hold onto.`
 
 // Four varieties of the same core offering — a filmed or recorded interview,
 // digitized media, or both, delivered as a documentary. videoKey points at a
@@ -39,8 +39,8 @@ export const DOCUMENTARY_STYLES = [
   {
     id: 'subject_with_media',
     label: 'Interview + archive',
-    name: 'Subject Centered Media with B-roll',
-    copy: "A filmed interview enhanced with your family's photos and videos, digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.",
+    name: 'Subject Centered Interview with Broll',
+    copy: 'A filmed interview enhanced with activities captured and old photos and videos digitized and woven throughout. Expect a two-camera set up for one subject, and a three-camera set up for two subjects.',
     image: '/images/tfdp-website-image-11.jpg',
     videoKey: 'styleWithDigitizedMedia',
     focus: '70% 40%',
@@ -65,35 +65,35 @@ export const DOCUMENTARY_STYLES = [
 export const DOCUMENTARY_PROCESS = [
   {
     step: 'Preliminary Interview',
-    copy: "We sit down together, on camera. This one is mostly for our own reference, so we can work out which stories have photographs, film or objects behind them and leave you a list of what to look for. Some of the rawest moments in the finished film come from it.",
+    copy: 'We sit down together, on camera. This one is mostly for our own reference, so we can work out which stories have photographs, film or objects behind them. We will go through them with you together or leave you with a list of what to look for. Some of the rawest moments in the finished film come from this.',
   },
   {
     step: 'Research',
-    copy: "Then we go and learn about them. We talk to the people around them, and we look at the photographs before we ever ask about them. If he served, we find out where and with whom. A general question gets a general answer. Asking about a particular winter, in the place he actually was, gets you the thing he has not said out loud in forty years.",
+    copy: 'Then we go and learn about them. We talk to the people around them, and we look at the photographs before we ever ask about them. If they served, we find out where and with whom. A general question gets a general answer. Asking about a particular winter, in the place they actually were, gets you the thing they have not said out loud in years.',
   },
   {
     step: 'Digitization',
-    copy: "We come and collect your media, anything from 8mm reels to loose prints, and digitize it. Once it is organized in order, it always raises more questions, and those go into the interview too.",
+    copy: 'We come and collect your media, anything from 8mm reels to loose slides, and digitize them. Once it is organized in order, it always raises more questions, and those go into the interview too.',
   },
   {
     step: 'Set Design',
-    copy: 'Once we know where the interview will happen, we arrive early and rearrange furniture and objects, with your permission, into a comfortable setting with proper light. The room should look like theirs and they should look like themselves.',
+    copy: 'Once we know where the interview will happen, we arrive early and rearrange furniture and objects if the subject wants to be stationary, into a comfortable setting with proper light.',
   },
   {
     step: 'Production',
-    copy: "The crew arrives an hour ahead to set cameras, lights and sound. The interview itself can run upwards of four hours, with breaks whenever they want one. Some people want to sit and talk. Some need to be moving, walking the house, holding things. We follow their lead.",
+    copy: 'The crew arrives an hour ahead to set cameras, lights and audio gear. The interview itself can run for hours or days, it is all relative to client requests. Some people want to sit and talk. Some need to be moving, walking the house, holding things. We follow their lead.',
   },
   {
     step: 'We Follow You',
-    copy: "Over the following days we come back. First for the photographs that surfaced overnight, and then for everything the sitting-down part cannot show: the car in the garage, the kitchen, the writing desk, the trail they have walked for thirty years. A person is not only what they say about themselves, and we would rather film the whole of someone than an interview with them.",
+    copy: 'Over the following days we come back. First for the photographs that surfaced, and then for everything the sitting-down part cannot show: the car in the garage, the kitchen, the writing desk, the trail they have walked for thirty years. A person is not only what they say about themselves, and we would rather film the whole of someone than just interview them.',
   },
   {
     step: 'Editing',
-    copy: 'Within three to four weeks we deliver the finished film with its visuals, the entire interview raw, and your digitized media. You will see a cut before it is final. Expect weekly updates from the editing team.',
+    copy: 'The editing time is dependent on how long we follow a subject. You will see the cut before it is final. Expect weekly updates from the editing team.',
   },
   {
     step: 'Delivery',
-    copy: 'We deliver by hand, on a hard drive, and show the family how to access, share and watch it. A cloud link with casting is available for a year after delivery.',
+    copy: 'We deliver by hand, on a hard drive, and show the family how to access, share and watch it. A private Google Drive folder is also created and the final production is hosted on a private YouTube link.',
   },
 ]
 
@@ -137,20 +137,20 @@ export const DIGITIZING_SERVICES = [
   },
 ]
 
-export const OUR_WHY_TITLE = `I grew up surrounded by people worth listening to`
+export const OUR_WHY_TITLE = `Surrounded by storytellers.`
 
 // First person throughout, on purpose. The rest of the site is "we"; this
 // page is Victoria's own story and reads false in the plural.
 export const OUR_WHY_BEFORE = [
-  `I come from a very large family, which where I am from is not unusual. My father had eleven aunts and uncles, which left me with eleven great aunts and uncles of my own, more grandparents than I could keep straight, and great grandparents who were still around well into my childhood. I did not think of any of that as remarkable at the time. It was just Sunday.`,
-  `When I went to college to study film, I made my senior thesis about World War II veterans and called it A Fading Fraternity. My grandfather is the reason. He served in the 82nd Airborne, 517th. I drove all over Virginia looking for men like him, and I asked them about their whole lives rather than only the war: who they were before it, what happened during it, and what they came home to be.`,
+  `My father had eleven aunts and uncles, so I grew up with eleven great aunts and uncles of my own, more grandparents than I could keep straight, and great grandparents who were still with us well into my early adulthood. None of it seemed remarkable to me until I noticed how rare it was among my peers.`,
+  `In college, I made my senior thesis about the veterans of the Second World War and called it A Fading Fraternity. My grandfather, who served with the 517th in the 82nd Airborne, was the reason. I drove the length of Virginia to find men like him and asked them about their whole lives, not only the war: who they were before it, what they carried through it, and who they became when they came home.`,
 ]
 
 export const OUR_WHY_AFTER = [
-  `Then some of those men started to pass away.`,
-  `I had already given each family the finished film. What surprised me was what they asked for next. Several of them came back and said, do you still have the raw interview? The whole thing? Not the edited version. The hours of him just talking. They wanted his voice, uncut, to keep.`,
-  `That is when it clicked. If those families needed that, so did mine. So I turned the camera on my own grandparents, my own great aunts and uncles, the people I had grown up around and somehow never thought to ask. Once I had done it for my family, other people started asking me to do it for theirs.`,
-  `There is so much in the older generations that simply leaves when they do. I have watched that happen, and I have watched what it means to a family to have caught it in time. That is the whole of it. However grand or however small your story feels to you, it is worth keeping, and I would be glad to help you keep it.`,
+  `Then, one by one, those men began to leave us.`,
+  `Each family already had the finished film, so what they asked for next surprised me. Did I still have the raw interview, all of it? They didn't want the edit. They wanted the hours of him simply talking, his voice uncut, to keep.`,
+  `That was when I understood that if those families needed this, so did mine. I turned the camera toward my own grandparents and great aunts and uncles, the people I had grown up beside and somehow never thought to ask. Soon, other families began asking me to do the same for them.`,
+  `So much of a generation leaves quietly. I have watched it go, and I have also seen what it means to a family to have kept it in time. A story doesn't need to be grand to be worth keeping. It only needs to be kept well, and I would be honored to keep yours.`,
 ]
 
 export const GIVING_BACK_COPY = `Every month we host a free pop-up at a partnering community. Bring three to six photographs and we digitize them on the spot, then sit down and record you telling us the stories behind them. You keep the scans. Your family keeps the recording. There is no cost and nothing to sign up for on the day.`
@@ -158,7 +158,7 @@ export const GIVING_BACK_COPY = `Every month we host a free pop-up at a partneri
 export const GIVING_BACK_CTA = `If you help run a community that would benefit from this, please reach out and we will bring a pop-up to you.`
 
 export const OUR_PROCESS_INTRO = [
-  `We make one thing: family documentaries. Everything else we do serves that. We do our research before we film. We come with the questions families often don't think to ask until it's too late. We scan the old slides, 8mm reels, and photographs, because a story feels truer when you can see the faces in it. None of that is extra. It's just what it takes to tell someone's story right.`,
+  `We make one thing: documentaries for families. Everything else we do serves that. We do our research before we film. We come with the questions families often don't think to ask. We capture the subject in their element. We scan the old slides, 8mm reels, and photographs, because a story feels truer when you can see the faces in it. None of that is extra. It's just what it takes to tell someone's story right.`,
   `What changes from family to family is how the story comes out. Some people want to sit down across from you and talk. Others need to keep moving: walking you through town or through the house, picking things up, pointing at pictures on the wall. Neither way is better. People tell their stories in their own way, and our job is to be ready when they do.`,
 ]
 
@@ -169,7 +169,7 @@ export const WHAT_TO_EXPECT = [
   },
   {
     q: 'How many visits is it?',
-    a: 'More than one, and we do not charge by the visit. A sit-down, a follow-up for whatever surfaced overnight, a session to go through the media, and however many days it takes to film them doing the things they actually do.',
+    a: 'We like to work with two to five sessions, a few days for the interview questions, a session to go through the media, and however many days it takes to film them doing the things they enjoy.',
   },
   {
     q: 'What do I need to do to get ready?',
@@ -181,19 +181,19 @@ export const WHAT_TO_EXPECT = [
   },
   {
     q: 'What if they do not want to be on camera?',
-    a: 'Then we do not use one. Plenty of people will talk freely into a microphone who freeze in front of a lens. An audio interview, set to their photographs, is every bit as much their story. We all know what it is like to wish we could hear a voice one more time.',
+    a: 'Then we do not use one. Plenty of people will talk freely into a microphone who freeze in front of a lens.',
   },
   {
     q: 'What if they get tired, or it is an emotional day?',
-    a: 'We stop. This is their afternoon, not our schedule. We have done this with people in hospice and people who cried through most of it, and the answer is always the same. We wait, or we come back.',
+    a: 'No problem at all. We stop, we wait, or we come back.',
   },
   {
     q: 'How long until we see it?',
-    a: 'Three to four weeks from the last visit, with weekly updates along the way. You see a cut before it is finished so you can tell us what to change.',
+    a: 'Two to three months from the last visit, with weekly updates along the way. You see a cut before it is finished so you can tell us if you would like anything changed.',
   },
   {
     q: 'What do we get at the end?',
-    a: 'The finished film delivered by hand on a hard drive, the entire interview raw, and every photograph and video we scanned, organized, yours to keep. A cloud link with casting stays live for a year.',
+    a: 'The finished film delivered by hand on a hard drive, and your digitized media, organized, yours to keep. We also create a family Google Drive account to store your media, and upload your final documentary under a private YouTube link within the same family account.',
   },
 ]
 

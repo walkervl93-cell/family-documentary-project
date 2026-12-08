@@ -18,7 +18,7 @@ export default function Home() {
       <section className="mx-auto max-w-3xl px-6 py-28 text-center">
         {/* Title first, paragraph a beat later, both dissolving upward. */}
         <Reveal from="bottom">
-          <h2 className="font-serif text-3xl sm:text-4xl">A documentary that fits your family</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl">A documentary for your family viewing</h2>
         </Reveal>
         <Reveal from="bottom" delay={350}>
           <p className="mx-auto mt-6 max-w-[62ch] text-left leading-relaxed text-ink/70">{WHAT_WE_OFFER}</p>
@@ -31,7 +31,7 @@ export default function Home() {
 
 
       <ConsultCta
-        sub="Tell us when you are free and we will be in touch."
+        sub="Tell us when you are free and we will reach out."
       />
 
       {/* Edge to edge: the band is the full width of the window. */}

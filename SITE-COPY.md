@@ -41,7 +41,7 @@ View" is always showing. Each opens a finished film.*
 | Small line above | Name | Opens |
 |---|---|---|
 | Interview | Subject-Centered Interview | Ola's film |
-| Interview + archive | Subject Interview with Digitized Media | Rembert's film |
+| Interview + archive | Subject Centered Interview with Broll | Rembert's film |
 | Voice over media | Audio Interview with Ken Burns-Style Media Overlay | Julee's film |
 
 **On every card:** Click to View
@@ -53,9 +53,10 @@ your subject. No additional media, just their story in their own words. Expect
 a two-camera set up for one subject, and a three-camera set up for two
 subjects.
 
-*Subject Interview with Digitized Media* — A filmed interview enhanced with
-your family's photos and videos, digitized and woven throughout. Expect a
-two-camera set up for one subject, and a three-camera set up for two subjects.
+*Subject Centered Interview with Broll* — A filmed interview enhanced with
+activities captured and old photos and videos digitized and woven throughout.
+Expect a two-camera set up for one subject, and a three-camera set up for two
+subjects.
 
 *Audio Interview with Ken Burns-Style Media Overlay* — An audio-only interview
 paired with panning, animated photos and video clips for a documentary look.
@@ -64,7 +65,7 @@ paired with panning, animated photos and video clips for a documentary look.
 
 ## What we do
 
-**Heading:** A documentary that fits your family
+**Heading:** A documentary for your family viewing
 
 We come to you, sit down and go through your old photos and old media, then
 interview you as you take us through the vaults of your memory to piece
@@ -91,8 +92,8 @@ the gathering of family can be.
 
 ## Booking
 
-**Big line:** Click here to book a consult
-**Under it:** Tell us when you are free and we will be in touch.
+**Big line:** Book a consult
+**Under it:** Tell us when you are free and we will reach out.
 
 ---
 
@@ -264,7 +265,7 @@ link with casting stays live for a year.
 
 ## Booking
 
-**Big line:** Click here to book a consult
+**Big line:** Book a consult
 **Under it:** A short call, phone or video. Nothing to prepare, and nothing
 booked at the end of it unless you want it to be.
 

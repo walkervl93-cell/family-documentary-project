@@ -34,6 +34,11 @@ function isEmail(v: string) {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 }
 
+function isUsPhone(v: string) {
+  const d = v.replace(/\D/g, "");
+  return d.length === 10 || (d.length === 11 && d.startsWith("1"));
+}
+
 export default function ConsultBookingForm({
   serviceType,
 }: {
@@ -58,8 +63,16 @@ export default function ConsultBookingForm({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
+  // All four contact fields are wanted now, not just a name and an email.
+  // The phone is checked by digit count rather than format, the same way the
+  // database checks it: people write numbers every which way and rejecting a
+  // real one over punctuation loses the enquiry.
   const complete =
-    fullName.trim() !== "" && isEmail(email) && windows.length > 0;
+    fullName.trim() !== "" &&
+    isEmail(email) &&
+    isUsPhone(phone) &&
+    location.trim() !== "" &&
+    windows.length > 0;
 
   function toggle(id: string) {
     setWindows((cur) =>
@@ -78,7 +91,7 @@ export default function ConsultBookingForm({
     }
     if (!complete) {
       setError(
-        "Please give us your name, your email, and when you are usually free.",
+        "Please fill in every field, and tell us when you are usually available.",
       );
       return;
     }
@@ -131,11 +144,11 @@ export default function ConsultBookingForm({
       <div className="border border-navy/25 bg-navy/5 p-8 text-center">
         <h3 className="font-serif text-2xl">Thank you</h3>
         <p className="mx-auto mt-3 max-w-md text-ink/70">
-          We have your note, and we will be in touch within a day or two with a
+          We have your inquiry, and will be in touch within a day or two with a
           few times that fit. Nothing is booked yet.
         </p>
         <p className="mt-4 text-sm text-ink/55">
-          If you would rather just talk now, call {BRAND.phone}.
+          If you would rather speak now, call {BRAND.phone}.
         </p>
       </div>
     );
@@ -192,22 +205,24 @@ export default function ConsultBookingForm({
           />
         </label>
         <label className="block">
-          <span className="text-xs text-ink/65">Phone (optional)</span>
+          <span className="text-xs text-ink/65">Phone</span>
           <input
             type="tel"
             className="input-sm mt-1 w-full"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             autoComplete="tel"
+            required
           />
         </label>
         <label className="block">
-          <span className="text-xs text-ink/65">Where you are (optional)</span>
+          <span className="text-xs text-ink/65">Where you are</span>
           <input
             className="input-sm mt-1 w-full"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="City, state"
+            required
           />
         </label>
       </div>
@@ -218,7 +233,7 @@ export default function ConsultBookingForm({
       <div className="grid gap-4">
         <fieldset>
           <legend className="text-xs text-ink/65">
-            When are you usually free? Pick as many as you like.
+            When are you usually available? Pick as many as you like.
           </legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {WINDOWS.map((w) => {
@@ -250,13 +265,13 @@ export default function ConsultBookingForm({
             className="input-sm mt-1 w-full"
             value={availabilityNotes}
             onChange={(e) => setAvailabilityNotes(e.target.value)}
-            placeholder="Not Tuesdays, after the 14th, Pacific time…"
+            placeholder="Not Tuesdays, after the 14th, your time zone…"
           />
         </label>
 
         <label className="block">
           <span className="text-xs text-ink/65">
-            Who would the documentary be about? (optional)
+            Who will be the focus of the documentary? (optional)
           </span>
           <textarea
             rows={2}

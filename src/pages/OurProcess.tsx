@@ -73,7 +73,7 @@ export default function OurProcess() {
       </FeatureStage>
 
       <ConsultCta
-        sub="A short call, phone or video. Nothing to prepare, and nothing booked at the end of it unless you want it to be."
+        sub="Tell us when you are free and we will reach out."
       />
 
       <section className="pt-28">
