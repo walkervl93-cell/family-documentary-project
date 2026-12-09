@@ -29,6 +29,7 @@ export default function OurWhy() {
           id={YOUTUBE.ourWhyFeature}
           title="A Family Documentary Project film"
           placeholder="Feature video"
+          autoplayInView
           volume={55}
         />
       </section>
@@ -60,6 +61,7 @@ export default function OurWhy() {
             id={YOUTUBE.fadingFraternity}
             title="A Fading Fraternity"
             placeholder="A Fading Fraternity"
+            autoplayInView
           />
         </div>
       </section>

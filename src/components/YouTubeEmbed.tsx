@@ -20,6 +20,14 @@ import { loadIframeApi } from '../lib/youtube'
  * block an unmuted video from starting on its own, and YouTube's player
  * enforces the same rule, so autoplay without mute does not start at all.
  *
+ * `autoplayInView` is the answer to that refusal, and to the two taps a
+ * facade costs on a phone: the first builds the player, the second starts it,
+ * because the tap that created a cross-origin player does not carry through
+ * into it. Instead the film starts itself, silent, as it comes into view and
+ * stops when it leaves; one tap on the cue underneath turns the sound on. A
+ * film paused by hand stays paused — scrolling away and back will not start
+ * it again.
+ *
  * On levels: pass `volume` for a film that is mastered louder than the rest
  * of the site. A plain embed has no volume control of any kind — the level is
  * whatever is baked into the upload, played at whatever the viewer's YouTube
@@ -37,6 +45,7 @@ export default function YouTubeEmbed({
   title,
   className = 'aspect-video w-full',
   autoplay = false,
+  autoplayInView = false,
   controls = true,
   eager = false,
   placeholder = 'YouTube video',
@@ -47,6 +56,11 @@ export default function YouTubeEmbed({
   className?: string
   /** Skips the facade and starts muted playback straight away. */
   autoplay?: boolean
+  /**
+   * Starts the film silently when it scrolls into view and pauses it when it
+   * leaves, with a cue underneath to turn the sound on.
+   */
+  autoplayInView?: boolean
   controls?: boolean
   /** Above the fold: fetch immediately rather than waiting for the viewport. */
   eager?: boolean
@@ -57,10 +71,11 @@ export default function YouTubeEmbed({
    */
   volume?: number
 }) {
-  const [playing, setPlaying] = useState(autoplay)
+  const [playing, setPlaying] = useState(autoplay || autoplayInView)
   // maxresdefault does not exist for every upload, so fall back to hqdefault.
   const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
   const [noThumb, setNoThumb] = useState(false)
+  const [soundOn, setSoundOn] = useState(false)
 
   // When YouTube holds no still for an id at all, it does not 404: it answers
   // 200 with its grey play-button placeholder, 120x90, which object-cover then
@@ -77,14 +92,21 @@ export default function YouTubeEmbed({
     setNoThumb(true)
   }
 
-  // Only built when a level was asked for. The player replaces this div with
-  // its own iframe, so the sizing lives on the wrapper around it.
+  // A real player is only built when something needs to reach into it: a set
+  // level, or playback tied to the viewport. The player replaces this div
+  // with its own iframe, so the sizing lives on the wrapper around it.
+  const frameRef = useRef<HTMLDivElement>(null)
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<any>(null)
+  const inView = useRef(false)
+  // Someone who stops a film means it. Scrolling away and back is not a
+  // request to start it again.
+  const heldByHand = useRef(false)
   const level = volume
+  const usePlayer = level !== undefined || autoplayInView
 
   useEffect(() => {
-    if (level === undefined || !playing || !id || !hostRef.current) return
+    if (!usePlayer || !playing || !id || !hostRef.current) return
     let cancelled = false
 
     loadIframeApi().then(() => {
@@ -92,9 +114,11 @@ export default function YouTubeEmbed({
       playerRef.current = new window.YT.Player(hostRef.current, {
         videoId: id,
         playerVars: {
-          // Reached only after the viewer pressed play on the facade, which
-          // is the gesture that lets a video start with its sound on.
           autoplay: 1,
+          // Muted is the only way a film may start on its own. Where the
+          // viewer pressed play themselves, that press is the permission and
+          // the sound can come on at once.
+          mute: autoplayInView ? 1 : 0,
           controls: controls ? 1 : 0,
           playsinline: 1,
           rel: 0,
@@ -103,12 +127,25 @@ export default function YouTubeEmbed({
         events: {
           onReady: (e: any) => {
             try {
-              e.target.unMute()
-              e.target.setVolume(level)
-              e.target.playVideo()
+              if (!autoplayInView) {
+                e.target.unMute()
+                if (level !== undefined) e.target.setVolume(level)
+                e.target.playVideo()
+                return
+              }
+              e.target.mute()
+              // Out of view already: wait to be scrolled to.
+              if (inView.current) e.target.playVideo()
             } catch {
               // Player torn down before it was ready. Nothing to set.
             }
+          },
+          onStateChange: (e: any) => {
+            if (!autoplayInView) return
+            // 2 is PAUSED, 1 is PLAYING. A pause while the film is on screen
+            // came from the viewer; one off screen came from us.
+            if (e.data === 2 && inView.current) heldByHand.current = true
+            if (e.data === 1) heldByHand.current = false
           },
         },
       })
@@ -120,7 +157,45 @@ export default function YouTubeEmbed({
       playerRef.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, playing, level])
+  }, [id, playing, level, usePlayer, autoplayInView])
+
+  useEffect(() => {
+    if (!autoplayInView || !frameRef.current) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView.current = entry.isIntersecting
+        const yt = playerRef.current
+        if (!yt) return
+        try {
+          if (entry.isIntersecting) {
+            if (!heldByHand.current) yt.playVideo()
+          } else {
+            yt.pauseVideo()
+          }
+        } catch {
+          // Player not ready yet; onReady checks inView itself.
+        }
+      },
+      // A third on screen is enough to be worth playing, and means the film
+      // does not stop the moment the top edge slips away.
+      { threshold: 0.33 },
+    )
+    io.observe(frameRef.current)
+    return () => io.disconnect()
+  }, [autoplayInView])
+
+  function turnSoundOn() {
+    const yt = playerRef.current
+    setSoundOn(true)
+    if (!yt) return
+    try {
+      yt.unMute()
+      yt.setVolume(level ?? 100)
+      yt.playVideo()
+    } catch {
+      // Player gone. Nothing to unmute.
+    }
+  }
 
   if (!id) return <MediaPlaceholder label={placeholder} className={className} />
 
@@ -161,10 +236,40 @@ export default function YouTubeEmbed({
     )
   }
 
-  if (level !== undefined) {
+  if (usePlayer) {
     return (
-      <div className={`${className} overflow-hidden bg-ink`}>
-        <div ref={hostRef} className="h-full w-full" />
+      <div className="w-full">
+        <div ref={frameRef} className={`${className} overflow-hidden bg-ink`}>
+          <div ref={hostRef} className="h-full w-full" />
+        </div>
+
+        {/* Under the frame, not over it: an overlay here would sit on top of
+            YouTube's own controls, which are the viewer's way back to the
+            film. It goes once the sound is on. */}
+        {autoplayInView && !soundOn && (
+          <button
+            type="button"
+            onClick={turnSoundOn}
+            aria-label="Turn the sound on"
+            className="group mt-3 flex items-center gap-2.5 border-b border-ink/25 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-ink/60 transition-colors hover:border-ink/60 hover:text-ink"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0 fill-none stroke-current"
+              strokeWidth="1.6"
+            >
+              <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />
+              <path d="M16 9.2a4 4 0 0 1 0 5.6" strokeLinecap="round" className="opacity-70" />
+              <path
+                d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8"
+                strokeLinecap="round"
+                className="opacity-0 transition-opacity duration-500 group-hover:opacity-70"
+              />
+            </svg>
+            Sound on
+          </button>
+        )}
       </div>
     )
   }
