@@ -53,7 +53,15 @@ export default function HomeStage() {
   // Whether the film should be running and audible right now, by scroll
   // position alone.
   const wantPlaying = useRef(true)
+  // Set once someone presses the control. From then on scrolling no longer
+  // starts the film again: a person who stopped it meant it.
+  const stoppedByHand = useRef(false)
+  const [paused, setPaused] = useState(false)
+  // The scroll handler is registered once and cannot see state, so the open
+  // dialog is mirrored into a ref for it.
+  const dialogOpen = useRef(false)
   const [open, setOpen] = useState<Style | null>(null)
+  dialogOpen.current = open !== null
   const cardsRef = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState(false)
   // Inline styles beat a motion-reduce class, so the preference is read here
@@ -106,7 +114,11 @@ export default function HomeStage() {
         // them it is behind you, so it stops rather than merely going quiet.
         // A hidden player carrying on for another four screens is both a
         // noise risk and a waste of a laptop battery.
-        const shouldPlay = y < vh * 2.9
+        // Opening a dialog locks the body's scroll, which fires a scroll
+        // event of its own. Without the dialog check that event would start
+        // the hero again underneath the film someone just opened.
+        const shouldPlay =
+          y < vh * 2.9 && !stoppedByHand.current && !dialogOpen.current
         if (shouldPlay !== wantPlaying.current) {
           wantPlaying.current = shouldPlay
           applyState()
@@ -134,8 +146,13 @@ export default function HomeStage() {
   function startSound(player: any) {
     applyState()
 
-    const give = () => {
-      if (wantPlaying.current) applyState()
+    const give = (e: Event) => {
+      // Pressing the film's own control is not a cue to start it. Without
+      // this the pointerdown fires first and the film plays for the instant
+      // before the click stops it again.
+      const el = e.target as Element | null
+      if (el?.closest?.('[data-film-control]')) return
+      if (wantPlaying.current && !stoppedByHand.current) applyState()
       window.removeEventListener('pointerdown', give)
       window.removeEventListener('keydown', give)
       window.removeEventListener('touchstart', give)
@@ -144,6 +161,25 @@ export default function HomeStage() {
     window.addEventListener('keydown', give)
     window.addEventListener('touchstart', give)
     void player
+  }
+
+  // A card's film is playing in front of the hero, so the hero stops. It
+  // picks up again when the dialog closes, unless it was stopped by hand.
+  useEffect(() => {
+    const shouldPlay = !open && !stoppedByHand.current
+    if (shouldPlay === wantPlaying.current) return
+    wantPlaying.current = shouldPlay
+    applyState()
+    // applyState reads refs, so it does not need to be a dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  function togglePause() {
+    const next = !paused
+    setPaused(next)
+    stoppedByHand.current = next
+    wantPlaying.current = !next
+    applyState()
   }
 
   function applyState() {
@@ -210,6 +246,19 @@ export default function HomeStage() {
             </Link>
           </div>
 
+          {/* The film is wallpaper, and wallpaper you cannot stop is a
+              nuisance. Quiet, in the corner, and it stays stopped: scrolling
+              away and back will not start it again once this has been
+              pressed. */}
+          <button
+            type="button"
+            onClick={togglePause}
+            data-film-control
+            aria-label={paused ? 'Play the film' : 'Pause the film'}
+            className="absolute bottom-8 right-8 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+          >
+            {paused ? 'Play' : 'Pause'}
+          </button>
         </section>
 
         {/* Screen two: the same film still running, darker, with the four
