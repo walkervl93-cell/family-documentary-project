@@ -21,10 +21,15 @@ export default function OurWhy() {
       {/* Edge to edge: no column, no gutters. Clara's film is the one
           picture on this page and it carries the story either side of it. */}
       <section className="w-full pb-28">
+        {/* Clara's master is cut several decibels hotter than the other
+            films, so at a shared level she arrives much louder than Rembert,
+            Edward or Ola. Held back here rather than re-exported, which keeps
+            the upload itself untouched. */}
         <YouTubeEmbed
           id={YOUTUBE.ourWhyFeature}
           title="A Family Documentary Project film"
           placeholder="Feature video"
+          volume={55}
         />
       </section>
 
