@@ -64,6 +64,7 @@ export default function HomeStage() {
   // pauses the video, so reaching for sound on load stops the film starting
   // at all.
   const soundAllowed = useRef(false)
+  const [soundOn, setSoundOn] = useState(false)
   const dialogOpen = useRef(false)
   const [open, setOpen] = useState<Style | null>(null)
   dialogOpen.current = open !== null
@@ -165,8 +166,7 @@ export default function HomeStage() {
       // before the click stops it again.
       const el = e.target as Element | null
       if (el?.closest?.('[data-film-control]')) return
-      soundAllowed.current = true
-      if (wantPlaying.current && !stoppedByHand.current) applyState()
+      grantSound()
       window.removeEventListener('pointerdown', give)
       window.removeEventListener('keydown', give)
       window.removeEventListener('touchstart', give)
@@ -194,6 +194,19 @@ export default function HomeStage() {
     stoppedByHand.current = next
     wantPlaying.current = !next
     applyState()
+  }
+
+  /**
+   * Turn the sound on, now that a gesture has made it legal.
+   *
+   * Called from the page-wide listener and from the hero's own cue. Both
+   * routes are a real click, tap or key, which is the only thing a browser
+   * accepts; there is no way to reach this on a timer.
+   */
+  function grantSound() {
+    soundAllowed.current = true
+    setSoundOn(true)
+    if (wantPlaying.current && !stoppedByHand.current) applyState()
   }
 
   function applyState() {
@@ -261,6 +274,29 @@ export default function HomeStage() {
               Explore the process
             </Link>
           </div>
+
+          {/* No browser will start a film with its sound on: Chrome, Safari
+              and Firefox all require a click, tap or key first, and an unmute
+              before that makes the browser pause the film instead. So the
+              film runs silent and this says so. Pressing it is itself the
+              gesture, and it leaves once the sound is on. Any other click on
+              the page does the same thing, so nobody who simply reads on is
+              left in silence. */}
+          {!soundOn && (
+            <button
+              type="button"
+              onClick={grantSound}
+              aria-label="Turn the sound on"
+              className="group absolute bottom-8 left-8 flex items-center gap-2.5 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.6">
+                <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />
+                <path d="M16 9.2a4 4 0 0 1 0 5.6" strokeLinecap="round" className="opacity-70" />
+                <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" strokeLinecap="round" className="opacity-0 transition-opacity duration-500 group-hover:opacity-70" />
+              </svg>
+              Sound on
+            </button>
+          )}
 
           {/* The film is wallpaper, and wallpaper you cannot stop is a
               nuisance. Quiet, in the corner, and it stays stopped: scrolling
