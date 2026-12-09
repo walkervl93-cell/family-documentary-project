@@ -59,6 +59,11 @@ export default function HomeStage() {
   const [paused, setPaused] = useState(false)
   // The scroll handler is registered once and cannot see state, so the open
   // dialog is mirrored into a ref for it.
+  // Sound is only asked for once a gesture has granted it. Asking sooner
+  // does not merely fail: a browser handed an unmute it has not authorised
+  // pauses the video, so reaching for sound on load stops the film starting
+  // at all.
+  const soundAllowed = useRef(false)
   const dialogOpen = useRef(false)
   const [open, setOpen] = useState<Style | null>(null)
   dialogOpen.current = open !== null
@@ -143,6 +148,14 @@ export default function HomeStage() {
    * click, tap or key anywhere on the page unmutes it instead, which is the
    * gesture the browsers are waiting for.
    */
+  /**
+   * Start the film, muted, which every browser allows.
+   *
+   * Sound comes with the first click, tap or key anywhere on the page. That
+   * is the gesture Chrome, Safari and Firefox are waiting for, and until it
+   * arrives an unmute is worse than useless: the browser answers it by
+   * pausing the video.
+   */
   function startSound(player: any) {
     applyState()
 
@@ -152,6 +165,7 @@ export default function HomeStage() {
       // before the click stops it again.
       const el = e.target as Element | null
       if (el?.closest?.('[data-film-control]')) return
+      soundAllowed.current = true
       if (wantPlaying.current && !stoppedByHand.current) applyState()
       window.removeEventListener('pointerdown', give)
       window.removeEventListener('keydown', give)
@@ -187,8 +201,10 @@ export default function HomeStage() {
     if (!yt) return
     try {
       if (wantPlaying.current) {
-        yt.unMute()
-        yt.setVolume(100)
+        if (soundAllowed.current) {
+          yt.unMute()
+          yt.setVolume(100)
+        }
         yt.playVideo()
       } else {
         // Muted as well as paused. Silence is the part that matters, and a
