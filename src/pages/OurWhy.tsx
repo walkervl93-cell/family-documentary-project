@@ -18,7 +18,9 @@ export default function OurWhy() {
         </div>
       </section>
 
-      <section className="media-wide pb-28">
+      {/* Edge to edge: no column, no gutters. Clara's film is the one
+          picture on this page and it carries the story either side of it. */}
+      <section className="w-full pb-28">
         <YouTubeEmbed
           id={YOUTUBE.ourWhyFeature}
           title="A Family Documentary Project film"
