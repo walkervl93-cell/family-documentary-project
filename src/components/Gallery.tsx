@@ -73,8 +73,17 @@ export default function Gallery({ images }: { images: string[] }) {
       </div>
 
       {/* Phones: no hover to open anything, and a sliver would be a stripe.
-          One photograph at a time, swiped. */}
-      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 sm:hidden">
+          One photograph at a time, swiped — and nothing cropped.
+
+          A tall frame on a narrow screen was taking between a half and three
+          quarters of the width off these scans, and a crop taken from the
+          centre keeps whatever happens to be in the middle: in a family
+          photograph that is a table, while the people stand at the edges.
+          Each photograph is given its own shape instead, scaled to fit
+          within the screen whichever way round it is, so every face in it
+          survives. The slides then differ in width, which is what a row of
+          photographs actually looks like. */}
+      <div className="flex snap-x snap-mandatory items-center gap-3 overflow-x-auto px-4 sm:hidden">
         {shown.map((src) => (
           <img
             key={src}
@@ -82,7 +91,7 @@ export default function Gallery({ images }: { images: string[] }) {
             alt=""
             loading="lazy"
             onError={() => setBroken((prev) => ({ ...prev, [src]: true }))}
-            className="h-[60vh] w-[82%] flex-none snap-center object-cover"
+            className="max-h-[58vh] w-auto max-w-[86vw] flex-none snap-center object-contain"
           />
         ))}
       </div>
