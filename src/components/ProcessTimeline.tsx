@@ -51,10 +51,21 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
   // The device, not the width: a laptop with a touch screen still hovers,
   // and a phone held sideways still does not.
   const [byScroll, setByScroll] = useState(false)
+  // Steps already dissolved in. They stay: a step that faded back out as it
+  // left would mean the list behind you kept moving.
+  const [revealed, setRevealed] = useState<number[]>([])
+  // An inline opacity beats a motion-reduce: class, so the preference has to
+  // be read rather than written as a variant.
+  const [lessMotion, setLessMotion] = useState(false)
 
   useEffect(() => {
     setByScroll(window.matchMedia('(hover: none)').matches)
+    setLessMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
+
+  // On a pointer, and for anyone who asked for less movement, every step is
+  // simply there.
+  const here = (i: number) => !byScroll || lessMotion || revealed.includes(i)
 
   useEffect(() => {
     if (byScroll) return
@@ -73,34 +84,28 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
   }, [byScroll])
 
   useEffect(() => {
-    if (!byScroll) return
-    // A band across the middle of the screen. Whichever step is crossing it
-    // is the one being read, so that is the one open.
-    // The observer says when to look; which step is open is then settled by
-    // measurement. Closed steps are short enough that several cross the band
-    // at once, and simply taking the entries in the order they arrive puts
-    // the list on the lowest of them rather than the one being read.
+    if (!byScroll || lessMotion) return
+    // Each step dissolves in as it is reached, and stays. Marking the step
+    // nearest the middle instead meant type that grew and shrank on every
+    // scroll frame, which on a phone reads as a stutter: the browser is
+    // relaying the whole list each time a heading changes size.
     const io = new IntersectionObserver(
-      () => {
-        const middle = window.innerHeight / 2
-        let nearest = -1
-        let best = Infinity
-        itemsRef.current.forEach((el, i) => {
-          if (!el) return
-          const box = el.getBoundingClientRect()
-          const away = Math.abs((box.top + box.bottom) / 2 - middle)
-          if (away < best) {
-            best = away
-            nearest = i
-          }
-        })
-        if (nearest !== -1) setActive(nearest)
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const i = itemsRef.current.indexOf(entry.target as HTMLLIElement)
+          if (i === -1) continue
+          setRevealed((prev) => (prev.includes(i) ? prev : [...prev, i]))
+          io.unobserve(entry.target)
+        }
       },
-      { threshold: 0, rootMargin: '-45% 0px -45% 0px' },
+      // A little above the bottom edge, so a step fades in on its way up
+      // rather than at the very moment it appears.
+      { threshold: 0.1, rootMargin: '0px 0px -10% 0px' },
     )
     for (const el of itemsRef.current) if (el) io.observe(el)
     return () => io.disconnect()
-  }, [byScroll, steps.length])
+  }, [byScroll, lessMotion, steps.length])
 
   function choose(i: number | null) {
     // Scrolling is in charge on a touch screen; a stray tap must not pin the
@@ -136,33 +141,26 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
             tabIndex={0}
             aria-expanded={on}
           >
-            {/* Phone: everything to the right of the rule, stacked, and
-                every step already open. Nothing is hidden behind a gesture
-                that does not exist there, so the whole process can be read
-                by scrolling. The step crossing the middle of the screen only
-                grows a little and darkens, to mark where you are. */}
-            <div className="py-5 pl-10 pr-1 sm:hidden">
-              <span
-                className={`block text-sm tabular-nums transition-colors duration-500 ${
-                  on ? 'text-navy' : 'text-ink/35'
-                }`}
-              >
+            {/* Phone: everything to the right of the rule, stacked, every
+                step already open, and each one dissolving in as it is
+                reached. Nothing is hidden behind a gesture that does not
+                exist there, and nothing changes size while you read: one
+                settled size throughout, so the only movement on the page is
+                the arrival. */}
+            <div
+              className={`py-5 pl-10 pr-1 transition-opacity duration-[1100ms] ease-out sm:hidden ${
+                here(i) ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <span className="block text-sm tabular-nums text-navy">
                 {String(i + 1).padStart(2, '0')}
               </span>
 
-              <h2
-                className={`mt-1 font-serif leading-tight transition-all duration-500 ease-out motion-reduce:transition-none ${
-                  on ? 'text-[1.75rem] text-ink' : 'text-2xl text-ink/55'
-                }`}
-              >
+              <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-ink">
                 {s.step}
               </h2>
 
-              <p
-                className={`pt-2 font-serif leading-relaxed transition-all duration-500 ease-out motion-reduce:transition-none ${
-                  on ? 'text-[1.075rem] text-ink/80' : 'text-base text-ink/55'
-                }`}
-              >
+              <p className="pt-2 font-serif text-[1.05rem] leading-relaxed text-ink/75">
                 {s.copy}
               </p>
             </div>

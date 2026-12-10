@@ -95,8 +95,8 @@ export default function LoopingYouTube({
   return (
     <div
       aria-hidden="true"
-      style={{ transform: `translate(-50%, -50%) scale(${zoom})` }}
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full"
+      style={{ '--film-zoom': zoom } as React.CSSProperties}
+      className="film-frame pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] w-full sm:min-h-full sm:w-[177.78vh] sm:min-w-full"
     >
       <div ref={hostRef} className="h-full w-full" />
     </div>
