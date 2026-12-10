@@ -271,7 +271,9 @@ export const PHONE_FILM_FOCUS = {
   // window began to the right of her and cut her off at the screen's edge.
   homeHero: 25, // Rembert, the home page hero
   homeFeature: 50, // Edward, further down the home page
-  ourProcessFeature: 50, // Ola, on Our Process
+  // Hard right: centred, and even half way across, the window sat behind
+  // her shoulder. Her face is at the far side of the picture.
+  ourProcessFeature: 100, // Ola, on Our Process
 }
 
 export const MEDIA = {
