@@ -287,7 +287,7 @@ export default function HomeStage() {
               type="button"
               onClick={grantSound}
               aria-label="Turn the sound on"
-              className="group absolute bottom-8 left-8 flex items-center gap-2.5 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+              className="sound-cue group absolute bottom-8 left-8 flex items-center gap-2.5 border-b border-cream/60 pb-1 text-[0.7rem] uppercase tracking-[0.22em] text-cream/90 transition-colors hover:border-cream hover:text-cream"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.6">
                 <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />

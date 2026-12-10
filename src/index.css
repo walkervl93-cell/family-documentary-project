@@ -75,3 +75,23 @@ h3 {
 /* Continuously scrolling photo strip. The track holds the images twice over,
    so sliding it exactly half its width lands on an identical frame and the
    loop is invisible. */
+
+/* The hero's sound cue, breathing three times on arrival and then still.
+   No browser will start a film with its sound on -- a click, tap or key
+   has to come first -- so the cue is the only thing standing between a
+   visitor and the audio, and at rest in a corner it is easy to miss. Three
+   breaths draw the eye without turning into a blinking widget. It stops on
+   its own, and for anyone who asked their system for less movement it never
+   starts. */
+@keyframes sound-cue-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; transform: translateY(-1px); }
+}
+
+.sound-cue {
+  animation: sound-cue-breathe 1.9s ease-in-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-cue { animation: none; }
+}
