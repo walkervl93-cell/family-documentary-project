@@ -267,7 +267,9 @@ export const YOUTUBE = {
  * follow them; it picks the side the film mostly lives on.
  */
 export const PHONE_FILM_FOCUS = {
-  homeHero: 50, // Rembert, the home page hero
+  // She sits about a quarter of the way across the picture: centred, the
+  // window began to the right of her and cut her off at the screen's edge.
+  homeHero: 25, // Rembert, the home page hero
   homeFeature: 50, // Edward, further down the home page
   ourProcessFeature: 50, // Ola, on Our Process
 }
