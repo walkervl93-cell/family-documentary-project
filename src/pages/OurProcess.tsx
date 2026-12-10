@@ -10,6 +10,7 @@ import {
   OUR_PROCESS_INTRO,
   WHAT_TO_EXPECT,
   MEDIA,
+  PHONE_FILM_FOCUS,
   YOUTUBE,
 } from '../data/content'
 
@@ -56,7 +57,11 @@ export default function OurProcess() {
       {/* Ola's film full screen, then still running behind the questions.
           A heavier veil than Edward's: a wall of small type needs more than
           a paragraph does. */}
-      <FeatureStage youtubeId={YOUTUBE.ourProcessFeature} maxVeil={0.72}>
+      <FeatureStage
+        youtubeId={YOUTUBE.ourProcessFeature}
+        maxVeil={0.72}
+        phoneFocus={PHONE_FILM_FOCUS.ourProcessFeature}
+      >
         <div className="mx-auto max-w-6xl text-cream">
           <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-navy-soft">
             Before you book

@@ -2,7 +2,7 @@ import HomeStage from '../components/HomeStage'
 import FeatureStage from '../components/FeatureStage'
 import Gallery from '../components/Gallery'
 import ConsultCta from '../components/ConsultCta'
-import { HOME_INTRO, MEDIA, YOUTUBE } from '../data/content'
+import { HOME_INTRO, MEDIA, PHONE_FILM_FOCUS, YOUTUBE } from '../data/content'
 
 export default function Home() {
   return (
@@ -16,7 +16,11 @@ export default function Home() {
           wall of small type fighting a moving picture behind it. */}
       {/* Edward's film, built like the hero: full screen with nothing on
           it, then still running underneath while the words scroll over. */}
-      <FeatureStage youtubeId={YOUTUBE.homeFeature} paragraphs={[HOME_INTRO]} />
+      <FeatureStage
+        youtubeId={YOUTUBE.homeFeature}
+        paragraphs={[HOME_INTRO]}
+        phoneFocus={PHONE_FILM_FOCUS.homeFeature}
+      />
 
 
       <ConsultCta

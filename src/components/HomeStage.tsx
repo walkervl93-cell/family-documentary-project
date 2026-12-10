@@ -3,7 +3,14 @@ import { Link } from 'react-router-dom'
 import LoopingYouTube from './LoopingYouTube'
 import Reveal from './Reveal'
 import YouTubeEmbed from './YouTubeEmbed'
-import { BRAND, DOCUMENTARY_STYLES, MEDIA, WHAT_WE_OFFER, YOUTUBE } from '../data/content'
+import {
+  BRAND,
+  DOCUMENTARY_STYLES,
+  MEDIA,
+  PHONE_FILM_FOCUS,
+  WHAT_WE_OFFER,
+  YOUTUBE,
+} from '../data/content'
 
 type Style = (typeof DOCUMENTARY_STYLES)[number]
 
@@ -236,7 +243,12 @@ export default function HomeStage() {
           is not also in the text over it. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Rembert's film, silent and looping. */}
-        <LoopingYouTube id={YOUTUBE.homeHero} controlRef={playerRef} onReady={startSound} />
+        <LoopingYouTube
+          id={YOUTUBE.homeHero}
+          controlRef={playerRef}
+          onReady={startSound}
+          phoneFocus={PHONE_FILM_FOCUS.homeHero}
+        />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-ink"

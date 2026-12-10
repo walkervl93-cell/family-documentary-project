@@ -96,21 +96,26 @@ h3 {
   .sound-cue { animation: none; }
 }
 
-/* A 16:9 film in a 390x844 phone.
+/* A 16:9 film on a tall phone.
 
-   Filled to the screen, as it is on a wide one, the frame has to be about
-   three and a half times the width of the phone for its height to reach,
-   and the quarter of the picture left on screen is the middle: whoever was
-   sitting off to one side is gone. On a phone the film is therefore fitted
-   to the width and sits as a band on the stage's own black, which is how a
-   wide picture has always been shown on a tall screen.
+   Filled to the screen, which is the only way to keep YouTube's title and
+   its "Watch on YouTube" button off it, the frame has to be about three and
+   a half times the width of the phone for its height to reach. Three
+   quarters of the picture is therefore off screen, and centred it is the
+   middle quarter that stays — so whoever sits to one side is lost.
 
-   The zoom exists only to push YouTube's title bar and its "Watch on
-   YouTube" button off the edges, since neither can be turned off on a live
-   player. Every bit of it is also crop, so the band takes much less of it
-   than the filled frame does. */
+   --film-focus aims that window along the picture: 0 holds the left edge,
+   50 the middle, 100 the right. The shift is that fraction of however much
+   picture overflows the screen, so it is right at any screen width and
+   comes to nothing on a wide one, where nothing overflows. */
 .film-frame {
-  transform: translate(-50%, -50%) scale(var(--film-zoom-phone, 1.06));
+  --film-focus: 50;
+  transform:
+    translate(
+      calc(-50% + (50 - var(--film-focus)) / 100 * (177.78vh - 100vw)),
+      -50%
+    )
+    scale(var(--film-zoom-phone, 1));
 }
 
 @media (min-width: 640px) {

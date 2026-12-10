@@ -248,6 +248,30 @@ export const YOUTUBE = {
   fadingFraternity: 'DyNgqHNuwgg',  // The senior thesis, on Purpose
 }
 
+/**
+ * Where each film's window sits on a phone, 0 to 100.
+ *
+ * A 16:9 film filled to a tall screen has to be about three and a half times
+ * the width of the phone for its height to reach, so three quarters of the
+ * picture is off screen. Filling it is what keeps YouTube's title and its
+ * "Watch on YouTube" button off the screen too, and neither can be turned
+ * off on a live player, so the crop is the price of a clean frame.
+ *
+ * This decides which quarter stays: 0 holds the left edge of the picture,
+ * 50 the middle, 100 the right. Lower the number to see more of the left of
+ * the picture, raise it to see more of the right. Nothing above 640px wide
+ * is affected — there the frame does not overflow, so there is nothing to
+ * aim.
+ *
+ * A film cuts between shots and its subject moves, so one number cannot
+ * follow them; it picks the side the film mostly lives on.
+ */
+export const PHONE_FILM_FOCUS = {
+  homeHero: 50, // Rembert, the home page hero
+  homeFeature: 50, // Edward, further down the home page
+  ourProcessFeature: 50, // Ola, on Our Process
+}
+
 export const MEDIA = {
   // Baba's teaser, shown on the splash. Drop the files in as
   // public/media/splash.mp4 and public/media/splash-poster.jpg.

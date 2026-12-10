@@ -19,9 +19,12 @@ export default function FeatureStage({
   youtubeId,
   paragraphs,
   maxVeil = 0.6,
+  phoneFocus = 50,
   children,
 }: {
   youtubeId: string
+  /** Where this film's window sits on a phone; see PHONE_FILM_FOCUS. */
+  phoneFocus?: number
   /** Set over the second screen, centred, in cream. */
   paragraphs?: string[]
   /**
@@ -98,7 +101,7 @@ export default function FeatureStage({
   return (
     <div ref={stageRef} className="relative bg-ink">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <LoopingYouTube id={youtubeId} controlRef={playerRef} />
+        <LoopingYouTube id={youtubeId} controlRef={playerRef} phoneFocus={phoneFocus} />
         <div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ opacity: veil }} />
       </div>
 
