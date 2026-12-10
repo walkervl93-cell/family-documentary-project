@@ -542,24 +542,35 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
         poster={style.image}
         focus={style.focus}
       />
-      {/* Both the scrim and the words are held back until hover, so at rest
-          the card is only the film. */}
+      {/* Where there is a pointer, the scrim and the words are held back
+          until hover, so at rest the card is only the film. A touch screen
+          has no hover and so no way to ask: there the words simply stay, or
+          the card is a clip with no name on it that gives no sign it opens.
+          (hover: none) is the device asking, not the width: a laptop with a
+          touch screen still hovers, and a phone held sideways still does
+          not. */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
       />
       <span className="absolute inset-x-0 bottom-0 block p-6 text-center text-cream">
         {/* The label and the name arrive on hover. They keep their space at
             rest, invisible, so nothing jumps when they appear. */}
-        <span className="block translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
+        <span className="block translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
           <span className="block text-[0.65rem] uppercase tracking-[0.22em] text-cream/70">
             {style.label}
           </span>
           <span className="mt-2 block font-serif text-xl leading-tight sm:text-2xl">
             {style.name}
           </span>
-        </span>
 
+          {/* Only where tapping is the way in. On a pointer device the
+              cursor and the hover already say the card is live, and the
+              line would be clutter. */}
+          <span className="mt-3 block text-[0.6rem] uppercase tracking-[0.2em] text-cream/65 [@media(hover:hover)]:hidden">
+            Tap to view
+          </span>
+        </span>
       </span>
     </>
   )
