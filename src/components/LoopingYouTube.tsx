@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { dropCaptions, loadIframeApi } from '../lib/youtube'
 
 /**
@@ -46,6 +46,10 @@ export default function LoopingYouTube({
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<any>(null)
+  // Only ever set while running `npm run dev`. import.meta.env.DEV is a
+  // literal false in a built bundle, so everything below that depends on it
+  // is dropped at build time and no visitor can reach it.
+  const [aim, setAim] = useState(phoneFocus)
 
   useEffect(() => {
     if (!id || !hostRef.current) return
@@ -99,16 +103,46 @@ export default function LoopingYouTube({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
-  return (
+  const frame = (
     <div
       aria-hidden="true"
       style={
-        { '--film-zoom': zoom, '--film-focus': phoneFocus } as React.CSSProperties
+        {
+          '--film-zoom': zoom,
+          '--film-focus': import.meta.env.DEV ? aim : phoneFocus,
+        } as React.CSSProperties
       }
       className="film-frame pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full"
     >
       <div ref={hostRef} className="h-full w-full" />
-
     </div>
+  )
+
+  if (!import.meta.env.DEV) return frame
+
+  // A development-only aim, on the phone layout only. Drag it until the
+  // face sits where you want it, read the number, and put that number into
+  // PHONE_FILM_FOCUS. None of this reaches the built site: import.meta.env.DEV
+  // is a literal false there, so the whole block is dropped at build time.
+  return (
+    <>
+      {frame}
+      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-3 bg-ink/90 px-4 py-3 text-cream sm:hidden">
+        <span className="shrink-0 text-[0.65rem] uppercase tracking-[0.2em] text-cream/60">
+          aim
+        </span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={aim}
+          onChange={(e) => setAim(Number(e.target.value))}
+          className="h-6 w-full accent-cream"
+          aria-label="Aim the film across the picture"
+        />
+        <span className="w-9 shrink-0 text-right font-mono text-sm tabular-nums">{aim}</span>
+      </div>
+    </>
   )
 }
