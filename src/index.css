@@ -112,7 +112,7 @@ h3 {
   --film-focus: 50;
   transform:
     translate(
-      calc(-50% + (50 - var(--film-focus)) / 100 * (177.78vh - 100vw)),
+      calc(-50% + (50 - var(--film-focus)) / 100 * (92.5vh - 100vw)),
       -50%
     )
     scale(var(--film-zoom-phone, 1));

@@ -112,7 +112,7 @@ export default function LoopingYouTube({
           '--film-focus': import.meta.env.DEV ? aim : phoneFocus,
         } as React.CSSProperties
       }
-      className="film-frame pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full"
+      className="film-frame pointer-events-none absolute left-1/2 top-[27%] h-[56.25vw] min-h-[52vh] w-[92.5vh] min-w-full sm:top-1/2 sm:min-h-full sm:w-[177.78vh]"
     >
       <div ref={hostRef} className="h-full w-full" />
     </div>
