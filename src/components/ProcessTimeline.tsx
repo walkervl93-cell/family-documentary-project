@@ -136,7 +136,11 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
             tabIndex={0}
             aria-expanded={on}
           >
-            {/* Phone: everything to the right of the rule, stacked. */}
+            {/* Phone: everything to the right of the rule, stacked, and
+                every step already open. Nothing is hidden behind a gesture
+                that does not exist there, so the whole process can be read
+                by scrolling. The step crossing the middle of the screen only
+                grows a little and darkens, to mark where you are. */}
             <div className="py-5 pl-10 pr-1 sm:hidden">
               <span
                 className={`block text-sm tabular-nums transition-colors duration-500 ${
@@ -148,26 +152,19 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
 
               <h2
                 className={`mt-1 font-serif leading-tight transition-all duration-500 ease-out motion-reduce:transition-none ${
-                  on ? 'text-3xl text-ink' : 'text-2xl text-ink/50'
+                  on ? 'text-[1.75rem] text-ink' : 'text-2xl text-ink/55'
                 }`}
               >
                 {s.step}
               </h2>
 
-              <div
-                className="grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none"
-                style={{ gridTemplateRows: on ? '1fr' : '0fr' }}
+              <p
+                className={`pt-2 font-serif leading-relaxed transition-all duration-500 ease-out motion-reduce:transition-none ${
+                  on ? 'text-[1.075rem] text-ink/80' : 'text-base text-ink/55'
+                }`}
               >
-                <div className="overflow-hidden">
-                  <p
-                    className={`pt-3 font-serif text-lg leading-relaxed text-ink/75 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                      on ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    {s.copy}
-                  </p>
-                </div>
-              </div>
+                {s.copy}
+              </p>
             </div>
 
             {/* Pointer sizes: the two columns either side of the centre rule,
