@@ -96,9 +96,23 @@ export default function LoopingYouTube({
     <div
       aria-hidden="true"
       style={{ '--film-zoom': zoom } as React.CSSProperties}
-      className="film-frame pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] w-full sm:min-h-full sm:w-[177.78vh] sm:min-w-full"
+      className="film-frame pointer-events-none absolute left-1/2 top-[32%] h-[56.25vw] w-full sm:top-1/2 sm:min-h-full sm:w-[177.78vh] sm:min-w-full"
     >
       <div ref={hostRef} className="h-full w-full" />
+
+      {/* Phone only: two bars of the stage's own black across the ends of
+          the band.
+
+          A filled frame hides YouTube's title and its "Watch on YouTube"
+          button by pushing them off the edges, which is the only way to be
+          rid of them on a live player — but filling a tall screen with a
+          wide film costs three quarters of the picture. A band keeps the
+          whole width and brings the chrome back with it, large, because the
+          chrome does not shrink with the film. So the ends of the band are
+          covered instead: the width survives whole, and what is lost is
+          sky and floor. On black it reads as a wider crop, not as a mask. */}
+      <span className="absolute inset-x-0 top-0 h-[11vw] bg-ink sm:hidden" />
+      <span className="absolute inset-x-0 bottom-0 h-[11vw] bg-ink sm:hidden" />
     </div>
   )
 }
