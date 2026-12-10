@@ -271,10 +271,12 @@ export const PHONE_FILM_FOCUS = {
   // window began to the right of her and cut her off at the screen's edge.
   homeHero: 25, // Rembert, the home page hero
   homeFeature: 50, // Edward, further down the home page
-  // Hard left. Measured off the full frame: her face sits about a sixth of
-  // the way across the picture, and the phone's window is a third of it
-  // wide, so the only window that holds her is the one at the left edge.
-  ourProcessFeature: 0, // Ola, on Our Process
+  // The film cuts between set-ups and she does not sit in the same part of
+  // every one, so this is a compromise across them rather than a frame.
+  // An inch on a phone is about a third of its width, and the screen holds
+  // a third of the picture, so an inch on screen is twelve points of
+  // picture: eighteen on this scale.
+  ourProcessFeature: 18, // Ola, on Our Process
 }
 
 export const MEDIA = {
