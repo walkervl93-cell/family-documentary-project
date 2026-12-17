@@ -126,7 +126,7 @@ function ConsultDialog({
             <div>
               <h2 className="font-serif text-2xl leading-tight sm:text-3xl">Book a consult</h2>
               <p className="mt-1 text-sm text-ink/60">
-                A short call, phone or video. Nothing to prepare.
+                A short call. Nothing to prepare.
               </p>
             </div>
             <button

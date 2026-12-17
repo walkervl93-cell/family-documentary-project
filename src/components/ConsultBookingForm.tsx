@@ -49,7 +49,8 @@ export default function ConsultBookingForm({
 }) {
   const { pathname } = useLocation();
 
-  const [consultType, setConsultType] = useState<ConsultType>("video");
+  // A consult is a phone call; there is no longer a choice to make.
+  const consultType: ConsultType = "phone";
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -159,28 +160,18 @@ export default function ConsultBookingForm({
       onSubmit={handleSubmit}
       className="grid gap-x-8 gap-y-5 text-left sm:grid-cols-2"
     >
-      <div className="sm:col-span-2">
-        <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-ink/55">
-          Phone or video?
-        </p>
-        <div className="flex gap-2">
-          {(["video", "phone"] as ConsultType[]).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setConsultType(t)}
-              aria-pressed={consultType === t}
-              className={`rounded-none px-5 py-2 text-sm transition-colors ${
-                consultType === t
-                  ? "bg-navy text-cream"
-                  : "border border-ink/20 text-ink hover:border-ink"
-              }`}
-            >
-              {t === "video" ? "Video call" : "Phone call"}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* A consult is a phone call. The choice between phone and video is
+          gone, so nothing here sets consult_type: it stays "phone". */}
+      <p className="text-sm text-ink/70 sm:col-span-2">
+        We will call you. If you would rather reach us first, we are on{' '}
+        <a
+          href={BRAND.phoneHref}
+          className="border-b border-ink/30 pb-0.5 text-ink transition-colors hover:border-ink"
+        >
+          {BRAND.phone}
+        </a>
+        .
+      </p>
 
       <div className="grid gap-4">
         <label className="block">

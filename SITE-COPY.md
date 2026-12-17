@@ -266,7 +266,7 @@ link with casting stays live for a year.
 ## Booking
 
 **Big line:** Book a consult
-**Under it:** A short call, phone or video. Nothing to prepare, and nothing
+**Under it:** A short call. Nothing to prepare, and nothing
 booked at the end of it unless you want it to be.
 
 ---
@@ -276,9 +276,10 @@ booked at the end of it unless you want it to be.
 *Opens as a pop-up over a silent film.*
 
 **Heading:** Book a consult
-**Under it:** A short call, phone or video. Nothing to prepare.
+**Under it:** A short call. Nothing to prepare.
 
-**Phone or video?** — Video call · Phone call
+**Above the fields:** We will call you. If you would rather reach us first,
+we are on 804-432-4773.
 **Fields:** Your name · Email · Phone (optional) · Where you are (optional)
 *Placeholder in the last one:* City, state
 

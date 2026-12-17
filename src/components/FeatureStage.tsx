@@ -111,9 +111,25 @@ export default function FeatureStage({
           <button
             type="button"
             onClick={toggleSound}
-            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-            className="absolute bottom-8 right-8 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+            aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'}
+            className="absolute bottom-7 right-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:right-8"
           >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 fill-none stroke-current"
+              strokeWidth="1.6"
+            >
+              <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />
+              {muted ? (
+                <path d="M16.5 9.5l5 5m0-5l-5 5" strokeLinecap="round" />
+              ) : (
+                <>
+                  <path d="M16 9.2a4 4 0 0 1 0 5.6" strokeLinecap="round" />
+                  <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" strokeLinecap="round" className="opacity-70" />
+                </>
+              )}
+            </svg>
             {muted ? 'Sound on' : 'Sound off'}
           </button>
         </section>

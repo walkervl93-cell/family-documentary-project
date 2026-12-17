@@ -72,6 +72,14 @@ export default function HomeStage() {
   // at all.
   const soundAllowed = useRef(false)
   const [soundOn, setSoundOn] = useState(false)
+  // What the visitor last asked for. applyState runs from scroll handlers,
+  // which cannot see React state, so the answer lives in a ref as well.
+  const soundWanted = useRef(false)
+  // When sound was granted. The click that grants it must not also pause the
+  // film: the page-wide listener fires on pointerdown, before the click, so
+  // by the time the stage sees it the sound is already on and the tap would
+  // read as the second press.
+  const grantedAt = useRef(0)
   const dialogOpen = useRef(false)
   const [open, setOpen] = useState<Style | null>(null)
   dialogOpen.current = open !== null
@@ -167,16 +175,26 @@ export default function HomeStage() {
   function startSound(player: any) {
     applyState()
 
+    const drop = () => {
+      window.removeEventListener('pointerdown', give)
+      window.removeEventListener('keydown', give)
+      window.removeEventListener('touchstart', give)
+    }
     const give = (e: Event) => {
-      // Pressing the film's own control is not a cue to start it. Without
+      // Sound has already been settled, by this listener or by the control.
+      // Turning it back on here would undo someone who has just turned it
+      // off, so the listener's work is done either way.
+      if (soundAllowed.current) {
+        drop()
+        return
+      }
+      // Pressing the film's own controls is not a cue to start it. Without
       // this the pointerdown fires first and the film plays for the instant
       // before the click stops it again.
       const el = e.target as Element | null
       if (el?.closest?.('[data-film-control]')) return
       grantSound()
-      window.removeEventListener('pointerdown', give)
-      window.removeEventListener('keydown', give)
-      window.removeEventListener('touchstart', give)
+      drop()
     }
     window.addEventListener('pointerdown', give)
     window.addEventListener('keydown', give)
@@ -212,8 +230,48 @@ export default function HomeStage() {
    */
   function grantSound() {
     soundAllowed.current = true
+    soundWanted.current = true
+    grantedAt.current = Date.now()
     setSoundOn(true)
     if (wantPlaying.current && !stoppedByHand.current) applyState()
+  }
+
+  /**
+   * Turn the sound on, or back off.
+   *
+   * It used to be one-way: the cue granted sound and then left, so there was
+   * no way to make the film quiet again short of pausing it.
+   */
+  function toggleSound() {
+    if (!soundOn) {
+      grantSound()
+      return
+    }
+    soundWanted.current = false
+    setSoundOn(false)
+    try {
+      playerRef.current?.mute()
+    } catch {
+      // Player gone. Nothing to quieten.
+    }
+  }
+
+  /**
+   * A press on the film itself stops it, which is what a film invites.
+   *
+   * Presses on the words, the link and the two controls are left alone, and
+   * the press that brings the sound on does not also stop the film.
+   */
+  function pressStage(e: React.MouseEvent) {
+    const el = e.target as Element | null
+    if (el?.closest?.('a, button')) return
+    // The press that brought the sound on does not also stop the film. Spent
+    // once used, so the very next press works however quickly it follows.
+    if (Date.now() - grantedAt.current < 700) {
+      grantedAt.current = 0
+      return
+    }
+    togglePause()
   }
 
   function applyState() {
@@ -221,9 +279,11 @@ export default function HomeStage() {
     if (!yt) return
     try {
       if (wantPlaying.current) {
-        if (soundAllowed.current) {
+        if (soundWanted.current) {
           yt.unMute()
           yt.setVolume(100)
+        } else {
+          yt.mute()
         }
         yt.playVideo()
       } else {
@@ -265,7 +325,10 @@ export default function HomeStage() {
 
       <div className="relative -mt-[100vh]">
         {/* Screen one: the film, and as little else as possible. */}
-        <section className="relative flex h-screen flex-col items-center justify-end px-6 pb-28 text-center text-cream">
+        <section
+          onClick={pressStage}
+          className="relative flex h-screen flex-col items-center justify-end px-6 pb-28 text-center text-cream"
+        >
           {/* The whole hero line fades as it rises, rather than simply
               scrolling off the top. A real box, not display:contents, since
               opacity needs something to apply to. */}
@@ -287,42 +350,68 @@ export default function HomeStage() {
             </Link>
           </div>
 
-          {/* No browser will start a film with its sound on: Chrome, Safari
-              and Firefox all require a click, tap or key first, and an unmute
-              before that makes the browser pause the film instead. So the
-              film runs silent and this says so. Pressing it is itself the
-              gesture, and it leaves once the sound is on. Any other click on
-              the page does the same thing, so nobody who simply reads on is
-              left in silence. */}
-          {!soundOn && (
-            <button
-              type="button"
-              onClick={grantSound}
-              aria-label="Turn the sound on"
-              className="sound-cue group absolute bottom-8 left-8 flex items-center gap-2.5 border-b border-cream/60 pb-1 text-[0.7rem] uppercase tracking-[0.22em] text-cream/90 transition-colors hover:border-cream hover:text-cream"
+          {/* The two controls the film has, as a pair in the corners.
+
+              No browser will start a film with its sound on: Chrome, Safari
+              and Firefox all want a click, tap or key first, and an unmute
+              before that makes the browser pause the film instead. So it
+              runs silent and the left control says so. Pressing it is itself
+              that gesture, as is any other press on the page.
+
+              It stays once the sound is on, reading "Sound off": one-way, it
+              left as soon as it was pressed, and there was then no way to
+              make the film quiet again short of stopping it. */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            data-film-control
+            aria-label={soundOn ? 'Turn the sound off' : 'Turn the sound on'}
+            className={`group absolute bottom-7 left-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:left-8 ${
+              soundOn ? '' : 'sound-cue'
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 fill-none stroke-current"
+              strokeWidth="1.6"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.6">
-                <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />
-                <path d="M16 9.2a4 4 0 0 1 0 5.6" strokeLinecap="round" className="opacity-70" />
-                <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" strokeLinecap="round" className="opacity-0 transition-opacity duration-500 group-hover:opacity-70" />
-              </svg>
-              Sound on
-            </button>
-          )}
+              <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" strokeLinejoin="round" />
+              {soundOn ? (
+                <>
+                  <path d="M16 9.2a4 4 0 0 1 0 5.6" strokeLinecap="round" />
+                  <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" strokeLinecap="round" className="opacity-70" />
+                </>
+              ) : (
+                <path d="M16.5 9.5l5 5m0-5l-5 5" strokeLinecap="round" />
+              )}
+            </svg>
+            {soundOn ? 'Sound off' : 'Sound on'}
+          </button>
 
           {/* The film is wallpaper, and wallpaper you cannot stop is a
-              nuisance. Quiet, in the corner, and it stays stopped: scrolling
-              away and back will not start it again once this has been
-              pressed. */}
+              nuisance. It stays stopped: scrolling away and back will not
+              start it again once this has been pressed. */}
           <button
             type="button"
             onClick={togglePause}
             data-film-control
             aria-label={paused ? 'Play the film' : 'Pause the film'}
-            className="absolute bottom-8 right-8 border-b border-cream/40 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:border-cream hover:text-cream"
+            className="absolute bottom-7 right-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:right-8"
           >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 fill-current">
+              {paused ? (
+                <path d="M8 5v14l11-7z" />
+              ) : (
+                <>
+                  <rect x="7" y="5" width="3.5" height="14" rx="0.5" />
+                  <rect x="13.5" y="5" width="3.5" height="14" rx="0.5" />
+                </>
+              )}
+            </svg>
             {paused ? 'Play' : 'Pause'}
           </button>
+
         </section>
 
         {/* Screen two: the same film still running, darker, with the four
@@ -565,6 +654,19 @@ function StyleCard({ style, onOpen }: { style: Style; onOpen: () => void }) {
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
       />
+      {/* A play mark, so a silent looping clip reads as a film to open
+          rather than as decoration. Faint at rest; it fills a little under a
+          pointer, and on a touch screen it simply stays, next to the words
+          that are already permanent there. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cream/70 bg-ink/20 opacity-80 transition-all duration-500 group-hover:bg-cream/15 group-hover:opacity-100"
+      >
+        <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5 fill-cream" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+
       <span className="absolute inset-x-0 bottom-0 block p-6 text-center text-cream">
         {/* The label and the name arrive on hover. They keep their space at
             rest, invisible, so nothing jumps when they appear. */}
