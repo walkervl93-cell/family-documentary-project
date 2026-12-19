@@ -41,6 +41,7 @@ export default function FeatureStage({
 
   const [veil, setVeil] = useState(0.2)
   const [muted, setMuted] = useState(true)
+  const [paused, setPaused] = useState(false)
   const [shown, setShown] = useState(false)
   const [still] = useState(
     () =>
@@ -86,6 +87,33 @@ export default function FeatureStage({
     return () => io.disconnect()
   }, [])
 
+  function togglePause() {
+    const yt = playerRef.current
+    if (!yt) return
+    const next = !paused
+    try {
+      if (next) {
+        yt.pauseVideo()
+      } else {
+        yt.playVideo()
+      }
+    } catch {
+      // Player torn down. Nothing to stop or start.
+    }
+    setPaused(next)
+  }
+
+  /**
+   * A press on the film itself stops it, as it does on the home page's hero.
+   * Presses on the two controls, and on anything in the section laid over the
+   * film, are left to do their own work.
+   */
+  function pressStage(e: React.MouseEvent) {
+    const el = e.target as Element | null
+    if (el?.closest?.('a, button, input, textarea, label')) return
+    togglePause()
+  }
+
   function toggleSound() {
     const yt = playerRef.current
     if (!yt) return
@@ -107,12 +135,12 @@ export default function FeatureStage({
 
       <div className="relative -mt-[100vh]">
         {/* Screen one: the film and nothing else. */}
-        <section className="relative h-screen">
+        <section onClick={pressStage} className="relative h-screen">
           <button
             type="button"
             onClick={toggleSound}
             aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'}
-            className="absolute bottom-7 right-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:right-8"
+            className="absolute bottom-7 left-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:left-8"
           >
             <svg
               viewBox="0 0 24 24"
@@ -131,6 +159,25 @@ export default function FeatureStage({
               )}
             </svg>
             {muted ? 'Sound on' : 'Sound off'}
+          </button>
+
+          <button
+            type="button"
+            onClick={togglePause}
+            aria-label={paused ? 'Play the film' : 'Pause the film'}
+            className="absolute bottom-7 right-6 flex items-center gap-3 border border-cream/35 bg-ink/35 px-4 py-2.5 text-[0.8rem] uppercase tracking-[0.2em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/55 sm:bottom-8 sm:right-8"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 fill-current">
+              {paused ? (
+                <path d="M8 5v14l11-7z" />
+              ) : (
+                <>
+                  <rect x="7" y="5" width="3.5" height="14" rx="0.5" />
+                  <rect x="13.5" y="5" width="3.5" height="14" rx="0.5" />
+                </>
+              )}
+            </svg>
+            {paused ? 'Play' : 'Pause'}
           </button>
         </section>
 
